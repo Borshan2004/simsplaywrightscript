@@ -23,6 +23,7 @@ Explore the target feature route in read-only mode before writing any POM or spe
 ## Output
 
 Write `specs/<feature-name>.md` containing:
+
 1. Target route key from `config/routes.ts` and target POM/spec paths.
 2. Audited Test-ID table (Element, POM/Component, Attribute Value, Status).
 3. Missing Test-IDs flagged for frontend addition.

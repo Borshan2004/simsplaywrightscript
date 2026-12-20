@@ -1,7 +1,7 @@
 ---
 trigger: glob
-globs: "playwright.config.ts, package.json, .github/**"
-description: "Playwright config, testIdAttribute, failure retention, workers policy, and CI gates."
+globs: 'playwright.config.ts, package.json, .github/**'
+description: 'Playwright config, testIdAttribute, failure retention, workers policy, and CI gates.'
 ---
 
 # CI & Playwright Configuration Rules

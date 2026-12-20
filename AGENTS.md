@@ -1,11 +1,13 @@
 # Project Rules for AI Agents — Playwright E2E Automation
 
 ## Stack & Commands
+
 - Framework: Playwright (`@playwright/test`) + strict TypeScript (`strict: true`, no `any`)
 - Target App: `http://10.102.11.101:9999/rds_advising/` (via `config/env.ts` & `config/routes.ts`)
 - Verify every edit: `npm run typecheck`, `npm run lint`, and targeted `npx playwright test <file>`
 
 ## Folder Map
+
 - `config/` — Env validation, routes, timeouts (edit here for project config)
 - `src/components/` — Reusable UI Component Objects (Navbar, Modal, Toast, Table)
 - `src/pages/` — Page Object classes extending `BasePage` (one file per screen)
@@ -18,6 +20,7 @@
 - `specs/` — Read-only Planner outputs (numbered Markdown test plans)
 
 ## Strict Locator Law (UI-Independent — Zero Exceptions)
+
 - **ONLY use `getByTestId('<stable-id>')`** (mapped via `testIdAttribute` in `playwright.config.ts`).
 - **NEVER use UI-coupled locators:** `getByText`, `getByRole`, `getByLabel`, `getByPlaceholder`, CSS classes, or XPath. UI text, styling, and layout changes must NEVER break tests.
 - If an element lacks a `data-testid` (or configured ID):
@@ -26,6 +29,7 @@
   3. Only for uneditable third-party iframes/widgets, use a scoped fallback marked `// TODO(test-id): third-party widget`.
 
 ## Coding & Architecture Rules
+
 - Always import `{ test, expect }` from `@fixtures`, NEVER directly from `@playwright/test`.
 - Never put `expect()` inside `src/pages/` or `src/components/` — assertions belong ONLY in `tests/`.
 - Every Page Object must follow the 3-Zone layout: (1) Components, (2) `readonly` locators at top, (3) Action methods.

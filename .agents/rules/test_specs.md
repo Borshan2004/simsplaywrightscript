@@ -1,7 +1,7 @@
 ---
 trigger: glob
-globs: "tests/**"
-description: "Test spec rules: @fixtures import, Playwright tags, Faker factories, and web-first assertions."
+globs: 'tests/**'
+description: 'Test spec rules: @fixtures import, Playwright tags, Faker factories, and web-first assertions.'
 ---
 
 # Test Spec Rules

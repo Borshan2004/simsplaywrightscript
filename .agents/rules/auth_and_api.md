@@ -1,7 +1,7 @@
 ---
 trigger: glob
-globs: "src/api/**, src/fixtures/**, config/**, tests/setup/**"
-description: "Zod env validation, subpath-safe routes, storageState probe, modular fixtures, and API clients."
+globs: 'src/api/**, src/fixtures/**, config/**, tests/setup/**'
+description: 'Zod env validation, subpath-safe routes, storageState probe, modular fixtures, and API clients.'
 ---
 
 # Auth, API & Config Rules

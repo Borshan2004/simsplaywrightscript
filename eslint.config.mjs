@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 const bannedUiLocatorSelectors = [
   {
     selector:
-      "CallExpression[callee.property.name=/^(getByText|getByRole|getByLabel|getByPlaceholder|getByTitle|getByAltText)$/]",
+      'CallExpression[callee.property.name=/^(getByText|getByRole|getByLabel|getByPlaceholder|getByTitle|getByAltText)$/]',
     message:
       'Playbook Pillar A: Use getByTestId() ONLY. UI text, role, label, placeholder, title, and alt-text locators are banned.',
   },

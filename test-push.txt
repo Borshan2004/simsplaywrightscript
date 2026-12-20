@@ -1,2 +1,0 @@
-Temporary test file pushed to verify GitHub repository write access.
-Created: 2026-12-17

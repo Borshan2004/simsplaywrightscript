@@ -1,7 +1,7 @@
 ---
 trigger: glob
-globs: "src/pages/**, src/components/**"
-description: "3-Zone POM, Component Object composition, getByTestId-only locators, and zero expect()."
+globs: 'src/pages/**, src/components/**'
+description: '3-Zone POM, Component Object composition, getByTestId-only locators, and zero expect().'
 ---
 
 # POM & Component Rules
