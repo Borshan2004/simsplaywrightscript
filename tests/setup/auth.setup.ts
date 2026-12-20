@@ -15,9 +15,10 @@ setup(
 
       try {
         await probePage.goto(resolveRoute(ROUTES.dashboard), { waitUntil: 'domcontentloaded' });
-        const sessionActive = await probeDashboard.welcomeHeading.isVisible({
-          timeout: TIMEOUTS.short,
-        });
+        const sessionActive = await probeDashboard.welcomeHeading
+          .waitFor({ state: 'visible', timeout: TIMEOUTS.short })
+          .then(() => true)
+          .catch(() => false);
         if (sessionActive) {
           return;
         }
@@ -29,7 +30,8 @@ setup(
     await loginPage.goto();
     await loginPage.loginAndConfirmSessionTakeover(env.USER_EMAIL, env.USER_PASSWORD);
 
-    await expect(dashboardPage.welcomeHeading).toBeVisible();
+    await expect(dashboardPage.navMenu).toBeVisible();
+    await expect(page).toHaveURL(/registrarDashboard/);
 
     ensureAuthDir(authStoragePath);
     await page.context().storageState({ path: authStoragePath });

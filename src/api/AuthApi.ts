@@ -15,6 +15,6 @@ export class AuthApi {
 
   async isSessionValid(): Promise<boolean> {
     const response = await this.client.get<string>(ROUTES.dashboard);
-    return response.ok && !response.url.endsWith('/rds_advising/');
+    return response.ok && !response.url.includes('/common/login');
   }
 }

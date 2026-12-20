@@ -2,22 +2,22 @@
 
 ## App & Environment Quirks
 
-- App Name: NSU RDS Advising
-- Base URL: `http://10.102.11.101:9999/rds_advising/`
-- Test ID Attribute: `data-testid` default (`TEST_ID_ATTRIBUTE=data-testid` or `id` in `.env`, pending live DOM audit)
+- App Name: NSU SIMS (`sims-e2e`)
+- Base URL: `http://10.102.11.101:8080/simsnew/common/login`
+- Test ID Attribute: `id` default (`TEST_ID_ATTRIBUTE=id` or `data-testid` in `.env`; live login page has `id="userName"` and 0 `data-testid` attributes)
 - Session Model: Single active session assumed by default (`WORKERS=1`, `PARALLEL_EXECUTION=false`)
 - Auth Storage States: `playwright/.auth/user.json`
 
 ## Key Architecture Decisions & Gotchas
 
-- Subpath `BASE_URL` (`/rds_advising/`): `config/routes.ts` uses relative route paths (no leading `/`) and `resolveRoute()` resolves against `env.BASE_URL` so navigations stay inside `/rds_advising/`.
-- Live DOM inspection blocked initially because Chrome remote debugging (`DevToolsActivePort`) was disabled; placeholder test IDs are documented in `specs/01-login.md`.
+- `BASE_URL` points to `/simsnew/common/login`; `config/routes.ts` strips `/common/login` in `getAppRootUrl()` so all relative route paths (e.g., `common/registrarDashboard`, `students`, `grades/addgrade`) resolve cleanly under `/simsnew/`.
+- Live login with `test7` redirects to `/simsnew/common/registrarDashboard`; login password input (`name="userPassword"`) and submit button (`type="submit"`) currently lack `id` and `data-testid` attributes.
 
 ## Current Focus
 
-- Initial enterprise Playwright + Antigravity framework built for `http://10.102.11.101:9999/rds_advising/`.
+- Reconfigured template for NSU SIMS (`sims-e2e`) with live-discovered routes in `config/routes.ts`.
 
 ## Next Steps
 
-1. Enable Chrome remote debugging (`chrome://inspect/#remote-debugging`), copy `.env.example` to `.env`, and run `playwright-planner` against `http://10.102.11.101:9999/rds_advising/` to audit real `data-testid` / `id` attributes and routes.
-2. Update `config/routes.ts`, `src/pages/LoginPage.ts`, `src/pages/DashboardPage.ts`, and `src/components/*.ts` with verified IDs, then run `npm run test:smoke`.
+1. Run `playwright-planner` against SIMS screens to audit missing `id` / `data-testid` attributes and generate feature specs in `specs/`.
+2. Update `src/pages/LoginPage.ts` and `src/pages/DashboardPage.ts` once stable test IDs are added to the SIMS app.

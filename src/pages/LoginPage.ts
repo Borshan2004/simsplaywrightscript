@@ -20,9 +20,12 @@ export class LoginPage extends BasePage {
     this.toast = new ToastComponent(page);
     this.sessionModal = new ModalComponent(page, 'session-takeover-modal');
 
-    this.usernameInput = page.getByTestId('login-username-input');
-    this.passwordInput = page.getByTestId('login-password-input');
-    this.submitButton = page.getByTestId('login-submit-btn');
+    this.usernameInput = page.getByTestId('userName');
+    // TODO(test-id): missing id/data-testid on password input (name="userPassword") in SIMS login page
+    this.passwordInput = page.locator('input[name="userPassword"]');
+    // TODO(test-id): missing id/data-testid on submit button (value="Login") in SIMS login page
+    this.submitButton = page.locator('input[type="submit"]');
+    // TODO(test-id): missing id/data-testid on login error banner in SIMS login page
     this.errorBanner = page.getByTestId('login-error-banner');
   }
 

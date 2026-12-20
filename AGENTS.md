@@ -3,7 +3,7 @@
 ## Stack & Commands
 
 - Framework: Playwright (`@playwright/test`) + strict TypeScript (`strict: true`, no `any`)
-- Target App: `http://10.102.11.101:9999/rds_advising/` (via `config/env.ts` & `config/routes.ts`)
+- Target App: `http://10.102.11.101:8080/simsnew/common/login` (via `config/env.ts` & `config/routes.ts`)
 - Verify every edit: `npm run typecheck`, `npm run lint`, and targeted `npx playwright test <file>`
 
 ## Folder Map
