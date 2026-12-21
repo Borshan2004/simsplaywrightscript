@@ -11,6 +11,8 @@ export class ImportNewStudentsPage extends BasePage {
   readonly importForm: Locator;
   readonly tableSelect: Locator;
   readonly fieldsSelect: Locator;
+  readonly csvFileInput: Locator;
+  readonly saveButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.importNewStudents);
@@ -18,10 +20,18 @@ export class ImportNewStudentsPage extends BasePage {
     this.importForm = page.getByTestId('frmConfig');
     this.tableSelect = page.getByTestId('select');
     this.fieldsSelect = page.getByTestId('fields');
+    // TODO(test-id): missing id/data-testid on csvfile and submit button in SIMS
+    this.csvFileInput = this.importForm.locator('input[name="csvfile"]');
+    this.saveButton = this.importForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions here) ===
   async waitForReady(): Promise<void> {
     await this.importForm.waitFor({ state: 'visible' });
+  }
+
+  async selectFieldAndAttachCsv(fieldValue: string, fileName = 'new-students.csv'): Promise<void> {
+    await this.tableSelect.selectOption(fieldValue);
+    await this.attachSampleCsv(this.csvFileInput, fileName, `${fieldValue}\nCSE\n`);
   }
 }

@@ -17,13 +17,16 @@ test.describe('Users', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on grid checkboxes, pagination, and operator selects (see specs/12-others-menu.md).
-  test.fixme(
+  test(
     'searches users by username',
     { tag: ['@regression', '@others', '@users'] },
-    async ({ page, usersPage }) => {
+    async ({ usersPage }) => {
       await usersPage.goto();
-      await expect(page).toHaveURL(/\/user\/home$/);
+      await usersPage.searchByUsername('test7', 'userName', 'DESC');
+
+      await expect(usersPage.closeDetailedSearchButton).toBeVisible();
+      await expect(usersPage.userNameInput).toHaveValue('test7');
+      await expect(usersPage.sortOrderSelect).toHaveValue('DESC');
       await expect(usersPage.resultsContainer).toBeVisible();
     },
   );

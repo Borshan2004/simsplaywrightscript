@@ -16,14 +16,22 @@ test.describe('Section Faculty Change', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on search/update controls (see specs/08-advising-menu.md).
-  test.fixme(
-    'searches and updates section faculty',
+  test(
+    'searches sections for faculty change without mutating records',
     { tag: ['@regression', '@advising', '@section-faculty-change'] },
     async ({ page, sectionFacultyChangePage }) => {
       await sectionFacultyChangePage.goto();
-      await expect(page).toHaveURL(/\/common\/editsectionfaculty$/);
-      await expect(sectionFacultyChangePage.mainContainer).toBeVisible();
+
+      const [searchResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/common/searchsectionfaculty') && res.request().method() === 'POST',
+        ),
+        sectionFacultyChangePage.searchSections('CSE115', '1'),
+      ]);
+
+      expect(searchResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

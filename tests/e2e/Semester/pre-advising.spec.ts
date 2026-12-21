@@ -17,14 +17,17 @@ test.describe('Pre-advising', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on submit button (see specs/09-semester-menu.md).
-  test.fixme(
-    'saves pre-advising course selection',
+  test(
+    'fills pre-advising course selection without writing to live database',
     { tag: ['@regression', '@semester', '@pre-advising'] },
     async ({ page, preAdvisingPage }) => {
       await preAdvisingPage.goto();
+      await preAdvisingPage.fillCoursesDraft('CSE115,MAT116');
+
       await expect(page).toHaveURL(/\/common\/preadvising$/);
-      await expect(preAdvisingPage.coursesInput).toBeVisible();
+      await expect(preAdvisingPage.coursesInput).toHaveValue('CSE115,MAT116');
+      await expect(preAdvisingPage.editButton).toBeVisible();
+      await expect(preAdvisingPage.editButton).toBeEnabled();
     },
   );
 });

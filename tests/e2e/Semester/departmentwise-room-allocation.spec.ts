@@ -16,14 +16,22 @@ test.describe('Departmentwise Room Allocation', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on allocation controls (see specs/09-semester-menu.md).
-  test.fixme(
-    'allocates rooms by department',
+  test(
+    'opens departmentwise room allocation view for a selected semester',
     { tag: ['@regression', '@semester', '@departmentwise-room-allocation'] },
     async ({ page, departmentwiseRoomAllocationPage }) => {
       await departmentwiseRoomAllocationPage.goto();
-      await expect(page).toHaveURL(/\/settings\/departmentroomlanding$/);
-      await expect(departmentwiseRoomAllocationPage.mainContainer).toBeVisible();
+
+      const [openResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/settings/departmentroom') && res.request().method() === 'POST',
+        ),
+        departmentwiseRoomAllocationPage.openAllocationForFirstSemester(),
+      ]);
+
+      expect(openResponse.status()).toBeLessThan(400);
+      await expect(page).toHaveURL(/\/settings\/departmentroom\/?$/);
     },
   );
 });

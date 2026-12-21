@@ -17,14 +17,17 @@ test.describe('Timeslots', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on Add Time Slot link, row checkboxes, and grid pagination (see specs/12-others-menu.md).
-  test.fixme(
-    'adds and manages timeslots',
+  test(
+    'displays timeslots grid and add timeslot trigger without mutating records',
     { tag: ['@regression', '@others', '@timeslots'] },
     async ({ page, timeslotsPage }) => {
       await timeslotsPage.goto();
+
       await expect(page).toHaveURL(/\/time_slot$/);
-      await expect(timeslotsPage.timeslotListContainer).toBeVisible();
+      await expect(timeslotsPage.timeslotGrid).toBeVisible();
+      await expect(timeslotsPage.firstResultRow).toBeVisible();
+      await expect(timeslotsPage.addTimeslotButton).toBeVisible();
+      await expect(timeslotsPage.addTimeslotButton).toBeEnabled();
     },
   );
 });

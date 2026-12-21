@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Print Certificate', () => {
@@ -21,14 +22,25 @@ test.describe('Print Certificate', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on form and Submit button (see specs/14-exam-control-menu.md).
-  test.fixme(
-    'submits Print Certificate form for a student',
+  test(
+    'fills Print Certificate form fields without writing to live database',
     { tag: ['@regression', '@exam-control', '@print-certificate'] },
     async ({ page, printCertificatePage }) => {
+      const sampleStudentId = faker.string.numeric(7);
+      const sampleSerial = faker.string.numeric(6);
+
       await printCertificatePage.goto();
+      const { degree, convocation, certificateType } =
+        await printCertificatePage.fillCertificateDraft(sampleStudentId, sampleSerial);
+
       await expect(page).toHaveURL(/\/certificate\/index$/);
-      await expect(printCertificatePage.mainContainer).toBeVisible();
+      await expect(printCertificatePage.studentIdInput).toHaveValue(sampleStudentId);
+      await expect(printCertificatePage.degreeNameSelect).toHaveValue(degree);
+      await expect(printCertificatePage.convocationSelect).toHaveValue(convocation);
+      await expect(printCertificatePage.certificateTypeSelect).toHaveValue(certificateType);
+      await expect(printCertificatePage.certificateSerialInput).toHaveValue(sampleSerial);
+      await expect(printCertificatePage.submitButton).toBeVisible();
+      await expect(printCertificatePage.submitButton).toBeEnabled();
     },
   );
 });

@@ -21,14 +21,15 @@ test.describe('Certificate Distribution Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Certificate Distribution Report with selected filters',
     { tag: ['@regression', '@reports', '@certificate-distribution-report'] },
     async ({ page, certificateDistributionReportPage }) => {
       await certificateDistributionReportPage.goto();
+      const status = await certificateDistributionReportPage.submitDistributionReport();
+      expect(status).toBeLessThan(400);
       await expect(page).toHaveURL(/certificate\/certificateDistributionReport$/);
-      await expect(certificateDistributionReportPage.mainContainer).toBeVisible();
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

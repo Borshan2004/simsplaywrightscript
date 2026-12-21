@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Student Advising Records', () => {
@@ -17,14 +18,24 @@ test.describe('Student Advising Records', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on search/submit controls (see specs/08-advising-menu.md).
-  test.fixme(
+  test(
     'searches student advising records by student ID',
     { tag: ['@regression', '@advising', '@student-advising-records'] },
     async ({ page, studentAdvisingRecordsPage }) => {
+      const sampleStudentId = faker.string.numeric(7);
+
       await studentAdvisingRecordsPage.goto();
-      await expect(page).toHaveURL(/\/common\/advising$/);
-      await expect(studentAdvisingRecordsPage.advisingForm).toBeVisible();
+
+      const [viewResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/common/viewsingleadvising') && res.request().method() === 'POST',
+        ),
+        studentAdvisingRecordsPage.searchAdvisingRecords(sampleStudentId),
+      ]);
+
+      expect(viewResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

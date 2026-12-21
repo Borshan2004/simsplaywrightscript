@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Probation Management', () => {
@@ -17,14 +18,25 @@ test.describe('Probation Management', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on search/action controls (see specs/08-advising-menu.md).
-  test.fixme(
-    'views and updates student probation status',
+  test(
+    'searches student probation records',
     { tag: ['@regression', '@advising', '@probation-management'] },
     async ({ page, probationManagementPage }) => {
+      const sampleStudentId = faker.string.numeric(7);
+
       await probationManagementPage.goto();
-      await expect(page).toHaveURL(/\/probation\/index$/);
-      await expect(probationManagementPage.probationForm).toBeVisible();
+
+      const [searchResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/probation/viewprobation') && res.request().method() === 'POST',
+          { timeout: 60_000 },
+        ),
+        probationManagementPage.searchProbation(sampleStudentId),
+      ]);
+
+      expect(searchResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

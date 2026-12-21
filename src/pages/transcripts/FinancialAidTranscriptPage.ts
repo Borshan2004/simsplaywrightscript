@@ -9,13 +9,18 @@ export class FinancialAidTranscriptPage extends BasePage {
 
   // === ZONE 2: Stable ID Locators ONLY ===
   readonly mainContainer: Locator;
+  readonly transcriptForm: Locator;
   readonly studentIdInput: Locator;
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.financialAidTranscript);
     this.navbar = new NavbarComponent(page, 'navbar-container');
     this.mainContainer = page.getByTestId('main-container');
+    // TODO(test-id): missing id/data-testid on form and Submit button in SIMS Financial Aid Transcript
+    this.transcriptForm = this.mainContainer.locator('form[action*="transcriptwithdetails"]');
     this.studentIdInput = page.getByTestId('studentID');
+    this.submitButton = this.transcriptForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
@@ -25,5 +30,10 @@ export class FinancialAidTranscriptPage extends BasePage {
 
   async enterStudentId(studentId: string): Promise<void> {
     await this.studentIdInput.fill(studentId);
+  }
+
+  async submitStudentTranscript(studentId: string): Promise<void> {
+    await this.studentIdInput.fill(studentId);
+    await this.submitButton.click();
   }
 }

@@ -17,14 +17,20 @@ test.describe('Fees Management', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on fee inputs and save button (see specs/10-curriculum-menu.md).
-  test.fixme(
-    'updates fees management configuration',
+  test(
+    'updates fees management draft values without writing to live database',
     { tag: ['@regression', '@curriculum', '@fees-management'] },
     async ({ page, feesManagementPage }) => {
       await feesManagementPage.goto();
+      const program = await feesManagementPage.editFirstFeeDraft('1200.00', '2200.00');
+
       await expect(page).toHaveURL(/\/settings\/fees\/?$/);
-      await expect(feesManagementPage.feesTable).toBeVisible();
+      await expect(feesManagementPage.firstFeeTitleInput).toBeVisible();
+      await expect(feesManagementPage.firstFeeProgramSelect).toHaveValue(program);
+      await expect(feesManagementPage.firstFeeAmountInput).toHaveValue('1200.00');
+      await expect(feesManagementPage.firstFeeAmountNewInput).toHaveValue('2200.00');
+      await expect(feesManagementPage.saveButton).toBeVisible();
+      await expect(feesManagementPage.saveButton).toBeEnabled();
     },
   );
 });

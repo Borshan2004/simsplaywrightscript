@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Parent Address Label', () => {
@@ -17,14 +18,19 @@ test.describe('Parent Address Label', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on batch, status, and submit controls (see specs/12-others-menu.md).
-  test.fixme(
+  test(
     'generates parent address labels',
     { tag: ['@regression', '@others', '@parent-address-label'] },
     async ({ page, parentAddressLabelPage }) => {
+      const id = String(faker.number.int({ min: 1000000, max: 9999999 }));
+
       await parentAddressLabelPage.goto();
+
+      const { httpStatus } = await parentAddressLabelPage.generateLabels(id, id);
+
+      expect(httpStatus).toBeLessThan(400);
       await expect(page).toHaveURL(/\/common\/addresslabel$/);
-      await expect(parentAddressLabelPage.startIdInput).toBeVisible();
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

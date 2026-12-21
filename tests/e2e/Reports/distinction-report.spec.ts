@@ -21,14 +21,15 @@ test.describe('Distinction Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Distinction Report with selected filters',
     { tag: ['@regression', '@reports', '@distinction-report'] },
     async ({ page, distinctionReportPage }) => {
       await distinctionReportPage.goto();
+      const status = await distinctionReportPage.submitDistinctionReport();
+      expect(status).toBeLessThan(400);
       await expect(page).toHaveURL(/convocation\/distinctionReport$/);
-      await expect(distinctionReportPage.mainContainer).toBeVisible();
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

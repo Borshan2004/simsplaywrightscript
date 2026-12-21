@@ -19,14 +19,14 @@ test.describe('Faculty Advising Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Faculty Advising Report with selected filters',
     { tag: ['@regression', '@reports', '@faculty-advising-report'] },
     async ({ page, facultyAdvisingReportPage }) => {
       await facultyAdvisingReportPage.goto();
-      await expect(page).toHaveURL(/report\/facultyadvising$/);
-      await expect(facultyAdvisingReportPage.mainContainer).toBeVisible();
+      await facultyAdvisingReportPage.generateReport();
+      await expect(page).toHaveURL(/report\/getfacultyadvising/i);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

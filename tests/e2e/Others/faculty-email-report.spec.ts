@@ -17,14 +17,17 @@ test.describe('Faculty Email Report', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on dataTable_length select and search input (see specs/12-others-menu.md).
-  test.fixme(
+  test(
     'filters faculty email report table',
     { tag: ['@regression', '@others', '@faculty-email-report'] },
     async ({ page, facultyEmailReportPage }) => {
       await facultyEmailReportPage.goto();
+      await facultyEmailReportPage.filterReport('25', 'Lecturer');
+
       await expect(page).toHaveURL(/\/faculties\/emailRequestReport$/);
-      await expect(facultyEmailReportPage.tableWrapper).toBeVisible();
+      await expect(facultyEmailReportPage.lengthSelect).toHaveValue('25');
+      await expect(facultyEmailReportPage.searchInput).toHaveValue('Lecturer');
+      await expect(facultyEmailReportPage.reportTable).toBeVisible();
     },
   );
 });

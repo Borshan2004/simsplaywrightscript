@@ -19,14 +19,15 @@ test.describe("Dean's List", () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     "generates Dean's List with selected filters",
     { tag: ['@regression', '@reports', '@deans-list'] },
     async ({ page, deansListReportPage }) => {
       await deansListReportPage.goto();
-      await expect(page).toHaveURL(/report\/deanlist$/);
-      await expect(deansListReportPage.mainContainer).toBeVisible();
+      const status = await deansListReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getdeanlist\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

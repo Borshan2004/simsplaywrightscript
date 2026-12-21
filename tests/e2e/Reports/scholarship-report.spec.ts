@@ -20,14 +20,15 @@ test.describe('Scholarship Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Scholarship Report with selected filters',
     { tag: ['@regression', '@reports', '@scholarship-report'] },
     async ({ page, scholarshipReportPage }) => {
       await scholarshipReportPage.goto();
-      await expect(page).toHaveURL(/report\/scholarship$/);
-      await expect(scholarshipReportPage.mainContainer).toBeVisible();
+      const status = await scholarshipReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getscholarshipreport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

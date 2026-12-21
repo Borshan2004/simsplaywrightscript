@@ -17,14 +17,21 @@ test.describe('Manual Evaluation', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on semester, courseCode, section, faculty, and evaluation radio controls (see specs/12-others-menu.md).
-  test.fixme(
-    'submits manual faculty evaluation',
+  test(
+    'fills manual faculty evaluation draft without writing to live database',
     { tag: ['@regression', '@others', '@manual-evaluation'] },
     async ({ page, manualEvaluationPage }) => {
       await manualEvaluationPage.goto();
+      const semester = await manualEvaluationPage.fillEvaluationDraft('CSE115', '1', 'TBA');
+
       await expect(page).toHaveURL(/\/settings\/manualevaluation$/);
-      await expect(manualEvaluationPage.option5Checkbox).toBeVisible();
+      await expect(manualEvaluationPage.semesterSelect).toHaveValue(semester);
+      await expect(manualEvaluationPage.courseCodeInput).toHaveValue('CSE115');
+      await expect(manualEvaluationPage.sectionInput).toHaveValue('1');
+      await expect(manualEvaluationPage.facultyInput).toHaveValue('TBA');
+      await expect(manualEvaluationPage.option5Checkbox).toBeChecked();
+      await expect(manualEvaluationPage.submitButton).toBeVisible();
+      await expect(manualEvaluationPage.submitButton).toBeEnabled();
     },
   );
 });

@@ -17,14 +17,15 @@ test.describe('Certificate Signature Report', () => {
     },
   );
 
-  // Blocked on 4 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Certificate Signature Report with selected filters',
     { tag: ['@regression', '@reports', '@certificate-signature-report'] },
     async ({ page, certificateSignatureReportPage }) => {
       await certificateSignatureReportPage.goto();
-      await expect(page).toHaveURL(/certificate\/certificateSignatureReport$/);
-      await expect(certificateSignatureReportPage.mainContainer).toBeVisible();
+      const status = await certificateSignatureReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/certificate\/certificateSignatureReport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

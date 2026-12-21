@@ -16,14 +16,21 @@ test.describe('Transcript Envelope', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on printopt checkboxes, copies inputs, and Submit button (see specs/13-transcripts-menu.md).
-  test.fixme(
+  test(
     'selects transcript envelope rows and prints',
     { tag: ['@regression', '@transcripts', '@transcript-envelope'] },
     async ({ page, transcriptEnvelopePage }) => {
       await transcriptEnvelopePage.goto();
-      await expect(page).toHaveURL(/\/transcript\/printenvelope$/);
-      await expect(transcriptEnvelopePage.mainContainer).toBeVisible();
+
+      const [popup] = await Promise.all([
+        page.context().waitForEvent('page'),
+        transcriptEnvelopePage.selectFirstEnvelopeAndSubmit('1'),
+      ]);
+
+      await popup.waitForLoadState('domcontentloaded');
+      await expect(popup).toHaveURL(/\/transcript\/printtranscriptenvelope/);
+      await expect(popup).not.toHaveURL(/\/common\/login$/);
+      await popup.close();
     },
   );
 });

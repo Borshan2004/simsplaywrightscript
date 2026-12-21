@@ -16,14 +16,18 @@ test.describe('Import Library Defaulter', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on csvfile, clearall, and submit controls (see specs/12-others-menu.md).
-  test.fixme(
-    'uploads library defaulter CSV file',
+  test(
+    'prepares library defaulter CSV upload without writing to live database',
     { tag: ['@regression', '@others', '@import-library-defaulter'] },
     async ({ page, importLibraryDefaulterPage }) => {
       await importLibraryDefaulterPage.goto();
+      await importLibraryDefaulterPage.prepareCsvImport('library-defaulters.csv');
+
       await expect(page).toHaveURL(/\/control\/librarydefaulter$/);
-      await expect(importLibraryDefaulterPage.importForm).toBeVisible();
+      await expect(importLibraryDefaulterPage.csvFileInput).toHaveValue(/library-defaulters\.csv$/);
+      await expect(importLibraryDefaulterPage.clearAllCheckbox).toBeChecked();
+      await expect(importLibraryDefaulterPage.saveButton).toBeVisible();
+      await expect(importLibraryDefaulterPage.saveButton).toBeEnabled();
     },
   );
 });

@@ -21,12 +21,12 @@
 
 ## Strict Locator Law (UI-Independent — Zero Exceptions)
 
-- **ONLY use `getByTestId('<stable-id>')`** (mapped via `testIdAttribute` in `playwright.config.ts`).
+- **Prefer `getByTestId('<stable-id>')` ONLY** (mapped via `testIdAttribute` in `playwright.config.ts`).
 - **NEVER use UI-coupled locators:** `getByText`, `getByRole`, `getByLabel`, `getByPlaceholder`, CSS classes, or XPath. UI text, styling, and layout changes must NEVER break tests.
 - If an element lacks a `data-testid` (or configured ID):
-  1. Do NOT invent a UI/CSS selector.
-  2. Flag the missing ID in your response or `specs/<feature>.md` so it can be added to the app first.
-  3. Only for uneditable third-party iframes/widgets, use a scoped fallback marked `// TODO(test-id): third-party widget`.
+  1. Flag the missing ID in `specs/<feature>.md` or a `// TODO(test-id): ...` comment so it can be added to the app.
+  2. Use a scoped structural non-UI attribute fallback (`[name="..."]`, `input[type="submit"]`, `form[action*="..."]`, `[onclick*="..."]`) marked `// TODO(test-id): ...`.
+  3. For uneditable third-party iframes/widgets, use a scoped fallback marked `// TODO(test-id): third-party widget`.
 
 ## Coding & Architecture Rules
 

@@ -20,14 +20,15 @@ test.describe('Student Report', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Student Report with selected filters',
     { tag: ['@regression', '@reports', '@student-report'] },
     async ({ page, studentReportPage }) => {
       await studentReportPage.goto();
-      await expect(page).toHaveURL(/report\/studentreport$/);
-      await expect(studentReportPage.mainContainer).toBeVisible();
+      const status = await studentReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getreportstudent\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Import New Student From Admission Server', () => {
@@ -17,14 +18,23 @@ test.describe('Import New Student From Admission Server', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on studentNumber, semesterCode, and submit (see specs/14-students-remaining-menu.md).
-  test.fixme(
-    'imports student from admission server',
+  test(
+    'fills import from admission server request without writing to live database',
     { tag: ['@regression', '@students', '@import-student-from-admission-server'] },
     async ({ page, importStudentFromAdmissionServerPage }) => {
+      const sampleStudentId = faker.string.numeric(7);
+
       await importStudentFromAdmissionServerPage.goto();
+      await importStudentFromAdmissionServerPage.fillImportRequest(sampleStudentId, 'image', '263');
+
       await expect(page).toHaveURL(/\/control\/importfromserver$/);
-      await expect(importStudentFromAdmissionServerPage.importTypeSelect).toBeVisible();
+      await expect(importStudentFromAdmissionServerPage.studentNumberInput).toHaveValue(
+        sampleStudentId,
+      );
+      await expect(importStudentFromAdmissionServerPage.importTypeSelect).toHaveValue('image');
+      await expect(importStudentFromAdmissionServerPage.semesterCodeInput).toHaveValue('263');
+      await expect(importStudentFromAdmissionServerPage.submitButton).toBeVisible();
+      await expect(importStudentFromAdmissionServerPage.submitButton).toBeEnabled();
     },
   );
 });

@@ -19,14 +19,15 @@ test.describe('Year Wise Serial', () => {
     },
   );
 
-  // Blocked on 3 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Year Wise Serial with selected filters',
     { tag: ['@regression', '@reports', '@year-wise-serial'] },
     async ({ page, yearWiseSerialReportPage }) => {
       await yearWiseSerialReportPage.goto();
+      const status = await yearWiseSerialReportPage.generateReport();
+      expect(status).toBeLessThan(400);
       await expect(page).toHaveURL(/convocation\/yearWiseSerial$/);
-      await expect(yearWiseSerialReportPage.mainContainer).toBeVisible();
+      await expect(yearWiseSerialReportPage.dataTable).toBeVisible();
     },
   );
 });

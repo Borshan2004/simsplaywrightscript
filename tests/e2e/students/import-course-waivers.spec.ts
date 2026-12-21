@@ -16,14 +16,17 @@ test.describe('Import Course Waivers', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on csvfile and submit button (see specs/14-students-remaining-menu.md).
-  test.fixme(
-    'uploads course waivers CSV file',
+  test(
+    'prepares course waivers CSV upload without writing to live database',
     { tag: ['@regression', '@students', '@import-course-waivers'] },
     async ({ page, importCourseWaiversPage }) => {
       await importCourseWaiversPage.goto();
+      await importCourseWaiversPage.attachCsv('course-waivers.csv');
+
       await expect(page).toHaveURL(/\/control\/importcoursewaiver$/);
-      await expect(importCourseWaiversPage.importForm).toBeVisible();
+      await expect(importCourseWaiversPage.csvFileInput).toHaveValue(/course-waivers\.csv$/);
+      await expect(importCourseWaiversPage.saveButton).toBeVisible();
+      await expect(importCourseWaiversPage.saveButton).toBeEnabled();
     },
   );
 });

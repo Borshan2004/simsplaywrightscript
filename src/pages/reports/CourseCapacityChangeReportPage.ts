@@ -11,6 +11,10 @@ export class CourseCapacityChangeReportPage extends BasePage {
   readonly mainContainer: Locator;
   readonly frmConfigForm: Locator;
   readonly semesterSelect: Locator;
+  // TODO(test-id): missing id/data-testid on sortby radio in SIMS.
+  readonly sortByCourseRadio: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.courseCapacityChangeReport);
@@ -18,10 +22,18 @@ export class CourseCapacityChangeReportPage extends BasePage {
     this.mainContainer = page.getByTestId('main-container');
     this.frmConfigForm = page.getByTestId('frmConfig');
     this.semesterSelect = page.getByTestId('semester');
+    this.sortByCourseRadio = this.frmConfigForm.locator('input[name="sortby"][value="bycourse"]');
+    this.submitButton = this.frmConfigForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.semesterSelect);
+    await this.sortByCourseRadio.check();
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

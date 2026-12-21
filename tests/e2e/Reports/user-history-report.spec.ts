@@ -17,14 +17,15 @@ test.describe('User History Report', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates User History Report with selected filters',
     { tag: ['@regression', '@reports', '@user-history-report'] },
     async ({ page, userHistoryReportPage }) => {
       await userHistoryReportPage.goto();
-      await expect(page).toHaveURL(/report\/userhistory$/);
-      await expect(userHistoryReportPage.mainContainer).toBeVisible();
+      const status = await userHistoryReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getuserhistory\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

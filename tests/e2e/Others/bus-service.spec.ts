@@ -16,14 +16,19 @@ test.describe('Bus Service', () => {
     },
   );
 
-  // Blocked on missing content-level id / data-testid attributes on Bus Service page (see specs/12-others-menu.md).
-  test.fixme(
-    'manages bus service routes and schedules',
+  test(
+    'navigates to Bus Service routes view',
     { tag: ['@regression', '@others', '@bus-service'] },
     async ({ page, busServicePage }) => {
       await busServicePage.goto();
-      await expect(page).toHaveURL(/\/busservice\/busservice$/);
-      await expect(busServicePage.navMenu).toBeVisible();
+
+      await expect(busServicePage.routesLink).toBeVisible();
+      await expect(busServicePage.schedulesLink).toBeVisible();
+
+      await busServicePage.openRoutes();
+
+      await expect(page).toHaveURL(/\/busservice\/routes$/);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

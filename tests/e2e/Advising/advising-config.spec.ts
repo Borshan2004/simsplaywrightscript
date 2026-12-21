@@ -16,14 +16,23 @@ test.describe('Advising Configuration', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on form fields and Save button (see specs/07-advising-config.md).
-  test.fixme(
-    'fills all Advising Configuration blocks and saves',
+  test(
+    'fills Advising Configuration block fields without writing to live database',
     { tag: ['@regression', '@advising', '@advising-config'] },
     async ({ page, advisingConfigPage }) => {
+      const sampleMessage = 'Automated advising configuration validation message';
+
       await advisingConfigPage.goto();
+      await advisingConfigPage.fillBlock1Draft(sampleMessage);
+
       await expect(page).toHaveURL(/\/control\/config$/);
-      await expect(advisingConfigPage.configForm).toBeVisible();
+      await expect(advisingConfigPage.block1StudentAdvisingOnRadio).toBeChecked();
+      await expect(advisingConfigPage.block1FacultyAdvisingOnRadio).toBeChecked();
+      await expect(advisingConfigPage.block1FinalGradeOffRadio).toBeChecked();
+      await expect(advisingConfigPage.block1EvaluationOffRadio).toBeChecked();
+      await expect(advisingConfigPage.block1MessageTextarea).toHaveValue(sampleMessage);
+      await expect(advisingConfigPage.saveButton).toBeVisible();
+      await expect(advisingConfigPage.saveButton).toBeEnabled();
     },
   );
 });

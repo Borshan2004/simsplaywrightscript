@@ -17,14 +17,20 @@ test.describe('Import Advising Schedule', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on file input and submit button (see specs/08-advising-menu.md).
-  test.fixme(
-    'imports Advising Schedule CSV/Excel file',
+  test(
+    'prepares Advising Schedule CSV import without writing to live database',
     { tag: ['@regression', '@advising', '@import-advising-schedule'] },
     async ({ page, importAdvisingSchedulePage }) => {
       await importAdvisingSchedulePage.goto();
+      const semester =
+        await importAdvisingSchedulePage.prepareScheduleImport('advising-schedule.csv');
+
       await expect(page).toHaveURL(/\/control\/schedule$/);
-      await expect(importAdvisingSchedulePage.importForm).toBeVisible();
+      await expect(importAdvisingSchedulePage.semesterSelect).toHaveValue(semester);
+      await expect(importAdvisingSchedulePage.csvFileInput).toHaveValue(/advising-schedule\.csv$/);
+      await expect(importAdvisingSchedulePage.clearAllCheckbox).toBeChecked();
+      await expect(importAdvisingSchedulePage.saveButton).toBeVisible();
+      await expect(importAdvisingSchedulePage.saveButton).toBeEnabled();
     },
   );
 });

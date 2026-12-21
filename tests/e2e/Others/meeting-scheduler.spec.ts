@@ -18,14 +18,17 @@ test.describe('Meeting Scheduler', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on Meeting Scheduler submit button (see specs/12-others-menu.md).
-  test.fixme(
-    'schedules a meeting for participants',
+  test(
+    'checks participant free time in Meeting Scheduler',
     { tag: ['@regression', '@others', '@meeting-scheduler'] },
     async ({ page, meetingSchedulerPage }) => {
       await meetingSchedulerPage.goto();
+      await meetingSchedulerPage.checkFreeTime('test7', '12/22/2026');
+
       await expect(page).toHaveURL(/\/common\/meeting$/);
-      await expect(meetingSchedulerPage.meetingForm).toBeVisible();
+      await expect(meetingSchedulerPage.toInput).toHaveValue('test7');
+      await expect(meetingSchedulerPage.dateInput).toHaveValue('12/22/2026');
+      await expect(meetingSchedulerPage.resultContainer).toBeAttached();
     },
   );
 });

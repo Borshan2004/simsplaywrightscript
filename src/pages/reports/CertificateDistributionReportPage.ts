@@ -14,6 +14,8 @@ export class CertificateDistributionReportPage extends BasePage {
   readonly convocationSelect: Locator;
   readonly degreeNameSelect: Locator;
   readonly daterangeInput: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.certificateDistributionReport);
@@ -24,10 +26,21 @@ export class CertificateDistributionReportPage extends BasePage {
     this.convocationSelect = page.getByTestId('convocation');
     this.degreeNameSelect = page.getByTestId('degreeName');
     this.daterangeInput = page.getByTestId('daterange');
+    this.submitButton = this.distributioneReportForm.locator('input[name="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async submitDistributionReport(): Promise<number> {
+    await this.selectFirstValidOption(this.certificateTypeSelect);
+    await this.selectFirstValidOption(this.convocationSelect);
+    await this.selectFirstValidOption(this.degreeNameSelect);
+    if (await this.daterangeInput.isVisible()) {
+      await this.daterangeInput.fill('01/01/2024 - 01/31/2024');
+    }
+    return this.submitAndAwaitPopupPost(this.submitButton, 'certificateDistributionReport');
   }
 }

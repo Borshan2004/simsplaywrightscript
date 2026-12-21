@@ -16,14 +16,22 @@ test.describe('Section Capacity Change', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on search/update controls (see specs/08-advising-menu.md).
-  test.fixme(
-    'searches and changes department section capacity',
+  test(
+    'searches department sections for capacity change without mutating records',
     { tag: ['@regression', '@advising', '@section-capacity-change'] },
     async ({ page, sectionCapacityChangePage }) => {
       await sectionCapacityChangePage.goto();
-      await expect(page).toHaveURL(/\/common\/capacitychange$/);
-      await expect(sectionCapacityChangePage.mainContainer).toBeVisible();
+
+      const [searchResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/common/searchdeptsection') && res.request().method() === 'POST',
+        ),
+        sectionCapacityChangePage.searchSections('CSE115', '1'),
+      ]);
+
+      expect(searchResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

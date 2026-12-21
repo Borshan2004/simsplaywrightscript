@@ -19,14 +19,15 @@ test.describe('Course & Section wise Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Course & Section wise Report with selected filters',
     { tag: ['@regression', '@reports', '@course-and-section-wise-report'] },
     async ({ page, courseSectionWiseReportPage }) => {
       await courseSectionWiseReportPage.goto();
-      await expect(page).toHaveURL(/report\/coursensection$/);
-      await expect(courseSectionWiseReportPage.mainContainer).toBeVisible();
+      const status = await courseSectionWiseReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getreportcoursensection\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

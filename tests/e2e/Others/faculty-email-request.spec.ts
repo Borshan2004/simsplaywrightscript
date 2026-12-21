@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Faculty Email Request', () => {
@@ -16,14 +17,19 @@ test.describe('Faculty Email Request', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on request action and modal close buttons (see specs/12-others-menu.md).
-  test.fixme(
-    'submits faculty email request',
+  test(
+    'fills faculty email request draft without writing to live database',
     { tag: ['@regression', '@others', '@faculty-email-request'] },
     async ({ page, facultyEmailRequestPage }) => {
+      const sampleEmail = faker.internet.email({ provider: 'northsouth.edu' }).toLowerCase();
+
       await facultyEmailRequestPage.goto();
+      await facultyEmailRequestPage.fillFirstEmailDraft(sampleEmail);
+
       await expect(page).toHaveURL(/\/faculties\/facultyEmailRequest$/);
-      await expect(facultyEmailRequestPage.requestTable).toBeVisible();
+      await expect(facultyEmailRequestPage.firstEmailInput).toHaveValue(sampleEmail);
+      await expect(facultyEmailRequestPage.firstSaveButton).toBeVisible();
+      await expect(facultyEmailRequestPage.firstSaveButton).toBeEnabled();
     },
   );
 });

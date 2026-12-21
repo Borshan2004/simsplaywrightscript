@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Add New Semester', () => {
@@ -22,14 +23,27 @@ test.describe('Add New Semester', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on remaining date/submit controls (see specs/09-semester-menu.md).
-  test.fixme(
-    'creates a new semester',
+  test(
+    'fills Add New Semester fields without writing to live database',
     { tag: ['@regression', '@semester', '@add-new-semester'] },
     async ({ page, addNewSemesterPage }) => {
+      const code = faker.string.numeric(3);
+
       await addNewSemesterPage.goto();
+      const { name, year } = await addNewSemesterPage.fillSemesterDraft(
+        code,
+        'Automated semester draft notes',
+        '2027-01-10',
+        '2027-04-30',
+      );
+
       await expect(page).toHaveURL(/\/semester\/add$/);
-      await expect(addNewSemesterPage.semesterFormContainer).toBeVisible();
+      await expect(addNewSemesterPage.semesterNameSelect).toHaveValue(name);
+      await expect(addNewSemesterPage.semesterYearSelect).toHaveValue(year);
+      await expect(addNewSemesterPage.semesterCodeInput).toHaveValue(code);
+      await expect(addNewSemesterPage.firstDepartmentCheckbox).toBeChecked();
+      await expect(addNewSemesterPage.saveButton).toBeVisible();
+      await expect(addNewSemesterPage.saveButton).toBeEnabled();
     },
   );
 });

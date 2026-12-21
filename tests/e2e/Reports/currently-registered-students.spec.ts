@@ -19,14 +19,15 @@ test.describe('Currently Registered Students', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Currently Registered Students with selected filters',
     { tag: ['@regression', '@reports', '@currently-registered-students'] },
     async ({ page, currentlyRegisteredStudentsReportPage }) => {
       await currentlyRegisteredStudentsReportPage.goto();
-      await expect(page).toHaveURL(/report\/currentlyRegisteredStudents$/);
-      await expect(currentlyRegisteredStudentsReportPage.mainContainer).toBeVisible();
+      const status = await currentlyRegisteredStudentsReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getCurrentlyRegisteredStudents\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

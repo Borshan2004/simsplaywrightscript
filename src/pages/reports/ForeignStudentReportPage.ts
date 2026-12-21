@@ -14,6 +14,8 @@ export class ForeignStudentReportPage extends BasePage {
   readonly fromDateInput: Locator;
   readonly toDateInput: Locator;
   readonly foreignstudentreporttable: Locator;
+  // TODO(test-id): missing id/data-testid on Show Report button in SIMS.
+  readonly showReportButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.foreignStudentReport);
@@ -24,10 +26,20 @@ export class ForeignStudentReportPage extends BasePage {
     this.fromDateInput = page.getByTestId('from_date');
     this.toDateInput = page.getByTestId('to_date');
     this.foreignstudentreporttable = page.getByTestId('foreignstudentreporttable');
+    this.showReportButton = this.frmConfigForm.locator('input[onclick*="getForeignStudentReport"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.visaStatusSelect);
+    const [response] = await Promise.all([
+      this.page.waitForResponse((res) => /foreignstudent/i.test(res.url()), { timeout: 60_000 }),
+      this.showReportButton.click({ timeout: 60_000 }),
+    ]);
+    return response.status();
   }
 }

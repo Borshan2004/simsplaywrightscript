@@ -17,13 +17,16 @@ test.describe('Rooms', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on grid checkboxes, pagination, and operator selects (see specs/12-others-menu.md).
-  test.fixme(
-    'searches rooms and updates room details',
+  test(
+    'searches rooms by multimedia availability and sort order',
     { tag: ['@regression', '@others', '@rooms'] },
-    async ({ page, roomsPage }) => {
+    async ({ roomsPage }) => {
       await roomsPage.goto();
-      await expect(page).toHaveURL(/\/room$/);
+      await roomsPage.searchRoomsWithMultimedia('Yes', 'roomCode', 'DESC');
+
+      await expect(roomsPage.closeDetailedSearchButton).toBeVisible();
+      await expect(roomsPage.multimediaSelect).toHaveValue('Yes');
+      await expect(roomsPage.sortOrderSelect).toHaveValue('DESC');
       await expect(roomsPage.resultsContainer).toBeVisible();
     },
   );

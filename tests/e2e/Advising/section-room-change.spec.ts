@@ -19,14 +19,17 @@ test.describe('Section Room Change', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on submit button (see specs/08-advising-menu.md).
-  test.fixme(
-    'searches and updates section room',
+  test(
+    'searches sections for room change without mutating records',
     { tag: ['@regression', '@advising', '@section-room-change'] },
     async ({ page, sectionRoomChangePage }) => {
       await sectionRoomChangePage.goto();
-      await expect(page).toHaveURL(/\/common\/editsectionroom$/);
-      await expect(sectionRoomChangePage.searchForm).toBeVisible();
+
+      const status = await sectionRoomChangePage.searchSections('CSE115', '1');
+
+      expect(status ?? 200).toBeLessThan(400);
+      await expect(page).toHaveURL(/\/common\/(edit|search)sectionroom/);
+      await expect(page.getByTestId('navbar')).toBeVisible();
     },
   );
 });

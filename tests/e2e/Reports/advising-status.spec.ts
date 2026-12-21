@@ -20,14 +20,15 @@ test.describe('Advising Status', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Advising Status with selected filters',
     { tag: ['@regression', '@reports', '@advising-status'] },
     async ({ page, advisingStatusReportPage }) => {
       await advisingStatusReportPage.goto();
-      await expect(page).toHaveURL(/report\/advstatus$/);
-      await expect(advisingStatusReportPage.mainContainer).toBeVisible();
+      const status = await advisingStatusReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/advstatus\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

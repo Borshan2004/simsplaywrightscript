@@ -19,14 +19,15 @@ test.describe('Pending Evaluation Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Pending Evaluation Report with selected filters',
     { tag: ['@regression', '@reports', '@pending-evaluation-report'] },
     async ({ page, pendingEvaluationReportPage }) => {
       await pendingEvaluationReportPage.goto();
-      await expect(page).toHaveURL(/report\/pendingevaluation$/);
-      await expect(pendingEvaluationReportPage.mainContainer).toBeVisible();
+      const status = await pendingEvaluationReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getpendingevaluation\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

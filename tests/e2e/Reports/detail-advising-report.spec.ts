@@ -22,14 +22,15 @@ test.describe('Detail Advising Report', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Detail Advising Report with selected filters',
     { tag: ['@regression', '@reports', '@detail-advising-report'] },
     async ({ page, detailAdvisingReportPage }) => {
       await detailAdvisingReportPage.goto();
-      await expect(page).toHaveURL(/report\/advisingreport$/);
-      await expect(detailAdvisingReportPage.mainContainer).toBeVisible();
+      const status = await detailAdvisingReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getadvisingreport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

@@ -18,14 +18,15 @@ test.describe('Course Capacity Change Report', () => {
     },
   );
 
-  // Blocked on 3 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Course Capacity Change Report with selected filters',
     { tag: ['@regression', '@reports', '@course-capacity-change-report'] },
     async ({ page, courseCapacityChangeReportPage }) => {
       await courseCapacityChangeReportPage.goto();
-      await expect(page).toHaveURL(/report\/coursecapacitychange$/);
-      await expect(courseCapacityChangeReportPage.mainContainer).toBeVisible();
+      const status = await courseCapacityChangeReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getcoursecapacitychange\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

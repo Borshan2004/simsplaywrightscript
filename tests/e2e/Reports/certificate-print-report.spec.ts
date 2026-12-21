@@ -18,14 +18,15 @@ test.describe('Certificate Print Report', () => {
     },
   );
 
-  // Blocked on 4 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Certificate Print Report with selected filters',
     { tag: ['@regression', '@reports', '@certificate-print-report'] },
     async ({ page, certificatePrintReportPage }) => {
       await certificatePrintReportPage.goto();
-      await expect(page).toHaveURL(/certificate\/certificateReport$/);
-      await expect(certificatePrintReportPage.mainContainer).toBeVisible();
+      const status = await certificatePrintReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/certificate\/certificateReport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

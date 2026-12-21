@@ -19,14 +19,15 @@ test.describe('UGC Report', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates UGC Report with selected filters',
     { tag: ['@regression', '@reports', '@ugc-report'] },
     async ({ page, ugcReportPage }) => {
       await ugcReportPage.goto();
-      await expect(page).toHaveURL(/convocation\/ugcReport$/);
-      await expect(ugcReportPage.mainContainer).toBeVisible();
+      const status = await ugcReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/convocation\/ugcReport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

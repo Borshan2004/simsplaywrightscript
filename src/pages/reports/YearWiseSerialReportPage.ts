@@ -12,6 +12,8 @@ export class YearWiseSerialReportPage extends BasePage {
   readonly yearSelect: Locator;
   readonly convocationSelect: Locator;
   readonly dataTable: Locator;
+  // TODO(test-id): missing id/data-testid on Show button in SIMS.
+  readonly showReportButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.yearWiseSerialReport);
@@ -20,10 +22,20 @@ export class YearWiseSerialReportPage extends BasePage {
     this.yearSelect = page.getByTestId('year');
     this.convocationSelect = page.getByTestId('convocation');
     this.dataTable = page.getByTestId('dataTable');
+    this.showReportButton = this.mainContainer.locator('button[onclick*="getYearWiseSerial"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.yearSelect);
+    const [response] = await Promise.all([
+      this.page.waitForResponse((res) => /getYearWiseSerial/i.test(res.url()), { timeout: 60_000 }),
+      this.showReportButton.click({ timeout: 60_000 }),
+    ]);
+    return response.status();
   }
 }

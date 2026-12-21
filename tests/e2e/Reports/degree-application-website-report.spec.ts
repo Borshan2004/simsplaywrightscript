@@ -19,14 +19,15 @@ test.describe('Degree Application , Website Report', () => {
     },
   );
 
-  // Blocked on 4 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Degree Application , Website Report with selected filters',
     { tag: ['@regression', '@reports', '@degree-application-website-report'] },
     async ({ page, degreeApplicationWebsiteReportPage }) => {
       await degreeApplicationWebsiteReportPage.goto();
+      const popup = await degreeApplicationWebsiteReportPage.submitApplicationReport();
+      await expect(popup).not.toHaveURL(/\/common\/login/);
       await expect(page).toHaveURL(/convocation\/degreeApplicationReport$/);
-      await expect(degreeApplicationWebsiteReportPage.mainContainer).toBeVisible();
+      await popup.close();
     },
   );
 });

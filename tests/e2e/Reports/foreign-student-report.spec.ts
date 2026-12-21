@@ -21,14 +21,15 @@ test.describe('Foreign Student Report', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Foreign Student Report with selected filters',
     { tag: ['@regression', '@reports', '@foreign-student-report'] },
     async ({ page, foreignStudentReportPage }) => {
       await foreignStudentReportPage.goto();
+      const status = await foreignStudentReportPage.generateReport();
+      expect(status).toBeLessThan(400);
       await expect(page).toHaveURL(/report\/foreignstudentreport$/);
-      await expect(foreignStudentReportPage.mainContainer).toBeVisible();
+      await expect(foreignStudentReportPage.foreignstudentreporttable).toBeVisible();
     },
   );
 });

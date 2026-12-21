@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Pre-advising Slip Print', () => {
@@ -18,14 +19,18 @@ test.describe('Pre-advising Slip Print', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on submit button (see specs/08-advising-menu.md).
-  test.fixme(
+  test(
     'prints Pre-advising Slip for a student and semester',
     { tag: ['@regression', '@advising', '@pre-advising-slip-print'] },
     async ({ page, preAdvisingSlipPrintPage }) => {
+      const sampleStudentId = faker.string.numeric(7);
+
       await preAdvisingSlipPrintPage.goto();
-      await expect(page).toHaveURL(/\/common\/preAdvisinglip$/);
-      await expect(preAdvisingSlipPrintPage.advisingForm).toBeVisible();
+      const semester = await preAdvisingSlipPrintPage.viewPreAdvisingSlip(sampleStudentId);
+
+      await expect(page).toHaveURL(
+        new RegExp(`/common/printPreadvisingSlip/+${sampleStudentId}/${semester}$`),
+      );
     },
   );
 });

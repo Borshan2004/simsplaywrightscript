@@ -18,14 +18,17 @@ test.describe('Room Booking', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on Room Booking submit button (see specs/12-others-menu.md).
-  test.fixme(
-    'checks room availability and books a room',
+  test(
+    'checks room availability without creating a booking',
     { tag: ['@regression', '@others', '@room-booking'] },
     async ({ page, roomBookingPage }) => {
       await roomBookingPage.goto();
+      const room = await roomBookingPage.checkRoomAvailability();
+
       await expect(page).toHaveURL(/\/room_booking\/?$/);
-      await expect(roomBookingPage.bookingForm).toBeVisible();
+      await expect(roomBookingPage.roomSelect).toHaveValue(room);
+      await expect(roomBookingPage.myDashboardLink).toBeVisible();
+      await expect(roomBookingPage.resultContainer).toBeAttached();
     },
   );
 });

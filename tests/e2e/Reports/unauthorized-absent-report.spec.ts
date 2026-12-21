@@ -19,14 +19,15 @@ test.describe('Unauthorized Absent Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Unauthorized Absent Report with selected filters',
     { tag: ['@regression', '@reports', '@unauthorized-absent-report'] },
     async ({ page, unauthorizedAbsentReportPage }) => {
       await unauthorizedAbsentReportPage.goto();
-      await expect(page).toHaveURL(/report\/unauthorizedabsent$/);
-      await expect(unauthorizedAbsentReportPage.mainContainer).toBeVisible();
+      const status = await unauthorizedAbsentReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getunauthorizedabsent\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

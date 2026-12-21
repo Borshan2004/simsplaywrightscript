@@ -16,14 +16,22 @@ test.describe('Section Seat Capacity (Individual)', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on search/update controls (see specs/08-advising-menu.md).
-  test.fixme(
-    'searches and updates individual section seat capacity',
+  test(
+    'searches sections for seat capacity without mutating records',
     { tag: ['@regression', '@advising', '@section-seat-capacity'] },
     async ({ page, sectionSeatCapacityPage }) => {
       await sectionSeatCapacityPage.goto();
-      await expect(page).toHaveURL(/\/common\/editsectionseat$/);
-      await expect(sectionSeatCapacityPage.mainContainer).toBeVisible();
+
+      const [searchResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/common/searchsectionseat') && res.request().method() === 'POST',
+        ),
+        sectionSeatCapacityPage.searchSections('CSE115', '1'),
+      ]);
+
+      expect(searchResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

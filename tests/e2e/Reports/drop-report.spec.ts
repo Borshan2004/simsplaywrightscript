@@ -21,14 +21,15 @@ test.describe('Drop report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Drop report with selected filters',
     { tag: ['@regression', '@reports', '@drop-report'] },
     async ({ page, dropReportPage }) => {
       await dropReportPage.goto();
-      await expect(page).toHaveURL(/report\/dropreport$/);
-      await expect(dropReportPage.mainContainer).toBeVisible();
+      const status = await dropReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getdropreport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

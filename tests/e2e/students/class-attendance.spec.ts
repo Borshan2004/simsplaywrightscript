@@ -17,13 +17,23 @@ test.describe('Class Attendance', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on semesterCode, course, section, and Search button (see specs/14-students-remaining-menu.md).
-  test.fixme(
+  test(
     'searches class attendance by semester, course, and section',
     { tag: ['@regression', '@students', '@class-attendance'] },
     async ({ page, classAttendancePage }) => {
       await classAttendancePage.goto();
-      await expect(page).toHaveURL(/\/students\/studentAttendance$/);
+
+      const [searchResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/students/getStudentAttendance') &&
+            res.request().method() === 'POST',
+        ),
+        classAttendancePage.searchAttendance('CSE115', '1'),
+      ]);
+
+      expect(searchResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
       await expect(classAttendancePage.mainContainer).toBeVisible();
     },
   );

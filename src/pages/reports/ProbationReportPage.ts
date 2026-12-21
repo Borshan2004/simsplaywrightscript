@@ -15,6 +15,8 @@ export class ProbationReportPage extends BasePage {
   readonly programSelect: Locator;
   readonly typeSelect: Locator;
   readonly probationSelect: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.probationReport);
@@ -26,10 +28,20 @@ export class ProbationReportPage extends BasePage {
     this.programSelect = page.getByTestId('program');
     this.typeSelect = page.getByTestId('type');
     this.probationSelect = page.getByTestId('probation');
+    this.submitButton = this.frmConfigForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.semesterCodeFromSelect);
+    await this.selectFirstValidOption(this.semesterCodeToSelect);
+    await this.selectFirstValidOption(this.programSelect);
+    await this.selectFirstValidOption(this.typeSelect);
+    await this.selectFirstValidOption(this.probationSelect);
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

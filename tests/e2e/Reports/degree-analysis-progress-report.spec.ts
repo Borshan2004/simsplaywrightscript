@@ -19,14 +19,15 @@ test.describe('Degree Analysis Progress Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Degree Analysis Progress Report with selected filters',
     { tag: ['@regression', '@reports', '@degree-analysis-progress-report'] },
     async ({ page, degreeAnalysisProgressReportPage }) => {
       await degreeAnalysisProgressReportPage.goto();
-      await expect(page).toHaveURL(/convocation\/degreeAnalysisProgress$/);
-      await expect(degreeAnalysisProgressReportPage.mainContainer).toBeVisible();
+      const status = await degreeAnalysisProgressReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/convocation\/degreeAnalysisProgress\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

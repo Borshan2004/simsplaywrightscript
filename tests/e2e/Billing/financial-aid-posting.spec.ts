@@ -19,14 +19,24 @@ test.describe('Financial Aid Posting', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on submit, Proceed, and modal confirmation buttons (see specs/11-billing-menu.md).
-  test.fixme(
-    'submits and posts financial aid records for a semester',
+  test(
+    'loads financial aid posting records for a selected semester without posting changes',
     { tag: ['@regression', '@billing', '@financial-aid-posting'] },
     async ({ page, financialAidPostingPage }) => {
       await financialAidPostingPage.goto();
+
+      const [postListResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/financialaid/troyeePosting') && res.request().method() === 'POST',
+        ),
+        financialAidPostingPage.loadSemesterPostingList(),
+      ]);
+
+      expect(postListResponse.status()).toBeLessThan(400);
       await expect(page).toHaveURL(/\/financialaid\/troyeePosting$/);
       await expect(financialAidPostingPage.mainContainer).toBeVisible();
+      await expect(financialAidPostingPage.proceedButton).toBeVisible();
     },
   );
 });

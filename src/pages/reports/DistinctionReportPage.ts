@@ -14,6 +14,8 @@ export class DistinctionReportPage extends BasePage {
   readonly convocationSelect: Locator;
   readonly degreeSelect: Locator;
   readonly distinctionSelect: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.distinctionReport);
@@ -24,10 +26,18 @@ export class DistinctionReportPage extends BasePage {
     this.convocationSelect = page.getByTestId('convocation');
     this.degreeSelect = page.getByTestId('degree');
     this.distinctionSelect = page.getByTestId('distinction');
+    this.submitButton = this.form.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async submitDistinctionReport(): Promise<number> {
+    await this.selectFirstValidOption(this.yearSelect);
+    await this.selectFirstValidOption(this.degreeSelect);
+    await this.selectFirstValidOption(this.distinctionSelect);
+    return this.submitAndAwaitPopupPost(this.submitButton, 'distinctionReport');
   }
 }

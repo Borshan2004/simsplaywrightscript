@@ -4,6 +4,7 @@ import { TIMEOUTS } from './config/timeouts';
 
 export default defineConfig({
   testDir: './tests',
+  timeout: TIMEOUTS.test,
   fullyParallel: env.PARALLEL_EXECUTION,
   workers: env.WORKERS,
   retries: process.env.CI ? 2 : 0,

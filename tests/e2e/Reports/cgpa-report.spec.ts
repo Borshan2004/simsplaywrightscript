@@ -22,14 +22,15 @@ test.describe('CGPA report', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates CGPA report with selected filters',
     { tag: ['@regression', '@reports', '@cgpa-report'] },
     async ({ page, cgpaReportPage }) => {
       await cgpaReportPage.goto();
-      await expect(page).toHaveURL(/report\/cgpareport$/);
-      await expect(cgpaReportPage.mainContainer).toBeVisible();
+      const status = await cgpaReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getcgpareport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

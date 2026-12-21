@@ -20,14 +20,26 @@ test.describe('Advising Users Privilege', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on remaining privilege checkboxes/inputs (see specs/08-advising-menu.md).
-  test.fixme(
-    'updates advising user privilege limits',
+  test(
+    'configures advising user privilege fields without writing to live database',
     { tag: ['@regression', '@advising', '@advising-users-privilege'] },
     async ({ page, advisingUsersPrivilegePage }) => {
       await advisingUsersPrivilegePage.goto();
+      const { userType, department } = await advisingUsersPrivilegePage.fillPrivilegeDraft(
+        '5',
+        '15',
+      );
+
       await expect(page).toHaveURL(/\/common\/advisinguserchange$/);
-      await expect(advisingUsersPrivilegePage.userForm).toBeVisible();
+      await expect(advisingUsersPrivilegePage.userTypeSelect).toHaveValue(userType);
+      await expect(advisingUsersPrivilegePage.departmentSelect).toHaveValue(department);
+      await expect(advisingUsersPrivilegePage.userStatusActiveRadio).toBeChecked();
+      await expect(advisingUsersPrivilegePage.canAdviseYesRadio).toBeChecked();
+      await expect(advisingUsersPrivilegePage.canAdviseProbationNoRadio).toBeChecked();
+      await expect(advisingUsersPrivilegePage.adviseWithoutPreReqNoRadio).toBeChecked();
+      await expect(advisingUsersPrivilegePage.maxCourseInput).toHaveValue('5');
+      await expect(advisingUsersPrivilegePage.maxCreditInput).toHaveValue('15');
+      await expect(advisingUsersPrivilegePage.submitButton).toBeVisible();
     },
   );
 });

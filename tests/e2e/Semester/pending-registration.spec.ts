@@ -21,14 +21,21 @@ test.describe('Pending Registration', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on submit button (see specs/09-semester-menu.md).
-  test.fixme(
-    'submits pending student registrations',
+  test(
+    'selects pending registration filters and toggles selection checkboxes without submitting',
     { tag: ['@regression', '@semester', '@pending-registration'] },
     async ({ page, pendingRegistrationPage }) => {
       await pendingRegistrationPage.goto();
+      const { semester, batch, program } =
+        await pendingRegistrationPage.selectRegistrationFilters();
+
       await expect(page).toHaveURL(/\/common\/registration$/);
-      await expect(pendingRegistrationPage.registerForm).toBeVisible();
+      await expect(pendingRegistrationPage.semesterSelect).toHaveValue(semester);
+      await expect(pendingRegistrationPage.batchSelect).toHaveValue(batch);
+      await expect(pendingRegistrationPage.programSelect).toHaveValue(program);
+      await expect(pendingRegistrationPage.selectAllCheckbox).toBeChecked();
+      await expect(pendingRegistrationPage.selectAllLateCheckbox).toBeChecked();
+      await expect(pendingRegistrationPage.viewFilesButton).toBeVisible();
     },
   );
 });

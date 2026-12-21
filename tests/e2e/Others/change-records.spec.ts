@@ -17,14 +17,17 @@ test.describe('Change Records', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on Add New Record button, table search, and View links (see specs/12-others-menu.md).
-  test.fixme(
-    'adds and views change records',
+  test(
+    'filters change records table without mutating data',
     { tag: ['@regression', '@others', '@change-records'] },
     async ({ page, changeRecordsPage }) => {
       await changeRecordsPage.goto();
+      await changeRecordsPage.filterRecords('25', 'Student');
+
       await expect(page).toHaveURL(/\/control\/changeRecords$/);
-      await expect(changeRecordsPage.tableWrapper).toBeVisible();
+      await expect(changeRecordsPage.lengthSelect).toHaveValue('25');
+      await expect(changeRecordsPage.searchInput).toHaveValue('Student');
+      await expect(changeRecordsPage.recordsTable).toBeVisible();
     },
   );
 });

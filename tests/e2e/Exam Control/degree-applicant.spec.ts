@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Degree Applicant (Deviation Only)', () => {
@@ -16,14 +17,22 @@ test.describe('Degree Applicant (Deviation Only)', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on meetingNumber, studentNumber, decision, comments, and Add button (see specs/14-exam-control-menu.md).
-  test.fixme(
-    'adds a degree applicant with deviation',
+  test(
+    'fills degree applicant deviation fields without writing to live database',
     { tag: ['@regression', '@exam-control', '@degree-applicant'] },
     async ({ page, degreeApplicantPage }) => {
+      const sampleStudentId = faker.string.numeric(7);
+      const comment = 'Automated deviation verification draft';
+
       await degreeApplicantPage.goto();
+      const decision = await degreeApplicantPage.fillDegreeApplicantDraft(sampleStudentId, comment);
+
       await expect(page).toHaveURL(/\/convocation\/index$/);
-      await expect(degreeApplicantPage.mainContainer).toBeVisible();
+      await expect(degreeApplicantPage.studentNumberInput).toHaveValue(sampleStudentId);
+      await expect(degreeApplicantPage.decisionSelect).toHaveValue(decision);
+      await expect(degreeApplicantPage.commentsInput).toHaveValue(comment);
+      await expect(degreeApplicantPage.addButton).toBeVisible();
+      await expect(degreeApplicantPage.addButton).toBeEnabled();
     },
   );
 });

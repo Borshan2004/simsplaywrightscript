@@ -9,15 +9,34 @@ export class ClassAttendancePage extends BasePage {
 
   // === ZONE 2: Stable ID Locators ONLY ===
   readonly mainContainer: Locator;
+  readonly searchForm: Locator;
+  readonly semesterSelect: Locator;
+  readonly courseInput: Locator;
+  readonly sectionInput: Locator;
+  readonly searchButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.classAttendance);
     this.navbar = new NavbarComponent(page, 'navbar');
     this.mainContainer = page.getByTestId('main-container');
+    // TODO(test-id): missing id/data-testid on Class Attendance form controls in SIMS
+    this.searchForm = this.mainContainer.locator('form[action*="getStudentAttendance"]');
+    this.semesterSelect = this.searchForm.locator('select[name="semesterCode"]');
+    this.courseInput = this.searchForm.locator('input[name="course"]');
+    this.sectionInput = this.searchForm.locator('input[name="section"]');
+    this.searchButton = this.searchForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions here) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async searchAttendance(course: string, section: string): Promise<string> {
+    const semester = await this.selectFirstValidOption(this.semesterSelect);
+    await this.courseInput.fill(course);
+    await this.sectionInput.fill(section);
+    await this.searchButton.click();
+    return semester;
   }
 }

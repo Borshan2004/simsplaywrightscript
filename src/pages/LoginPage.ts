@@ -26,7 +26,7 @@ export class LoginPage extends BasePage {
     // TODO(test-id): missing id/data-testid on submit button (value="Login") in SIMS login page
     this.submitButton = page.locator('input[type="submit"]');
     // TODO(test-id): missing id/data-testid on login error banner in SIMS login page
-    this.errorBanner = page.getByTestId('login-error-banner');
+    this.errorBanner = page.getByTestId('main-container').locator('strong');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions here) ===

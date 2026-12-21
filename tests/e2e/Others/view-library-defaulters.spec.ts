@@ -16,14 +16,15 @@ test.describe('View Library Defaulters', () => {
     },
   );
 
-  // Blocked on missing content-level id / data-testid attributes on View Library Defaulters page (see specs/12-others-menu.md).
-  test.fixme(
+  test(
     'displays library defaulter records',
     { tag: ['@regression', '@others', '@view-library-defaulters'] },
     async ({ page, viewLibraryDefaultersPage }) => {
       await viewLibraryDefaultersPage.goto();
+
       await expect(page).toHaveURL(/\/control\/viewlibrarydefaulter$/);
-      await expect(viewLibraryDefaultersPage.navMenu).toBeVisible();
+      await expect(viewLibraryDefaultersPage.defaultersTable).toBeVisible();
+      await expect(viewLibraryDefaultersPage.firstRow).toBeVisible();
     },
   );
 });

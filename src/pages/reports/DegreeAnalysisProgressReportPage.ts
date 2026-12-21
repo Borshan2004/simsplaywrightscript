@@ -12,6 +12,8 @@ export class DegreeAnalysisProgressReportPage extends BasePage {
   readonly form: Locator;
   readonly yearSelect: Locator;
   readonly convocationSelect: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.degreeAnalysisProgressReport);
@@ -20,10 +22,16 @@ export class DegreeAnalysisProgressReportPage extends BasePage {
     this.form = page.getByTestId('form');
     this.yearSelect = page.getByTestId('year');
     this.convocationSelect = page.getByTestId('convocation');
+    this.submitButton = this.form.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.yearSelect);
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

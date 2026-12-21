@@ -16,14 +16,22 @@ test.describe('Section Cancellation', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on search/cancel controls (see specs/08-advising-menu.md).
-  test.fixme(
-    'searches and cancels a section',
+  test(
+    'searches sections for cancellation without mutating records',
     { tag: ['@regression', '@advising', '@section-cancellation'] },
     async ({ page, sectionCancellationPage }) => {
       await sectionCancellationPage.goto();
-      await expect(page).toHaveURL(/\/common\/cancelsection$/);
-      await expect(sectionCancellationPage.mainContainer).toBeVisible();
+
+      const [searchResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/common/searchcancelsection') && res.request().method() === 'POST',
+        ),
+        sectionCancellationPage.searchSections('CSE115', '1'),
+      ]);
+
+      expect(searchResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

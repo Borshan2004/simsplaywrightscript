@@ -19,14 +19,15 @@ test.describe("Chancellor's List", () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     "generates Chancellor's List with selected filters",
     { tag: ['@regression', '@reports', '@chancellors-list'] },
     async ({ page, chancellorsListReportPage }) => {
       await chancellorsListReportPage.goto();
-      await expect(page).toHaveURL(/report\/chancellorlist$/);
-      await expect(chancellorsListReportPage.mainContainer).toBeVisible();
+      const status = await chancellorsListReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getchancellorlist\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

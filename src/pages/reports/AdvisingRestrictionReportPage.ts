@@ -11,6 +11,8 @@ export class AdvisingRestrictionReportPage extends BasePage {
   readonly mainContainer: Locator;
   readonly frmConfigForm: Locator;
   readonly courseCodeSelect: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.advisingRestrictionReport);
@@ -18,10 +20,16 @@ export class AdvisingRestrictionReportPage extends BasePage {
     this.mainContainer = page.getByTestId('main-container');
     this.frmConfigForm = page.getByTestId('frmConfig');
     this.courseCodeSelect = page.getByTestId('courseCode');
+    this.submitButton = this.frmConfigForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.courseCodeSelect);
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

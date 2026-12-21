@@ -19,14 +19,15 @@ test.describe('Program wise Advising Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Program wise Advising Report with selected filters',
     { tag: ['@regression', '@reports', '@program-wise-advising-report'] },
     async ({ page, programWiseAdvisingReportPage }) => {
       await programWiseAdvisingReportPage.goto();
-      await expect(page).toHaveURL(/report\/programadvising$/);
-      await expect(programWiseAdvisingReportPage.mainContainer).toBeVisible();
+      const status = await programWiseAdvisingReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getreportdepartmentadvising\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

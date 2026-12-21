@@ -19,14 +19,14 @@ test.describe('Pre-advising Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Pre-advising Report with selected filters',
     { tag: ['@regression', '@reports', '@pre-advising-report'] },
     async ({ page, preAdvisingReportPage }) => {
       await preAdvisingReportPage.goto();
-      await expect(page).toHaveURL(/report\/preadvising$/);
-      await expect(preAdvisingReportPage.mainContainer).toBeVisible();
+      await preAdvisingReportPage.generateReport();
+      await expect(page).toHaveURL(/report\/getpreadvisingreport/i);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

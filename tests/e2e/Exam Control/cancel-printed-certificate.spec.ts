@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Cancel Printed Certificate', () => {
@@ -17,14 +18,25 @@ test.describe('Cancel Printed Certificate', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on certificateSerial input and View button (see specs/14-exam-control-menu.md).
-  test.fixme(
-    'searches and cancels a printed certificate',
+  test(
+    'searches printed certificate by type and serial without cancelling',
     { tag: ['@regression', '@exam-control', '@cancel-printed-certificate'] },
     async ({ page, cancelPrintedCertificatePage }) => {
+      const sampleSerial = faker.string.numeric(6);
+
       await cancelPrintedCertificatePage.goto();
-      await expect(page).toHaveURL(/\/certificate\/cancelCertificateView$/);
-      await expect(cancelPrintedCertificatePage.mainContainer).toBeVisible();
+
+      const [searchResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/certificate/cancelCertificateSearch') &&
+            res.request().method() === 'POST',
+        ),
+        cancelPrintedCertificatePage.searchCertificate(sampleSerial),
+      ]);
+
+      expect(searchResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

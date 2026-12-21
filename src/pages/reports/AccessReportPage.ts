@@ -14,6 +14,8 @@ export class AccessReportPage extends BasePage {
   readonly ipAddressInput: Locator;
   readonly startdateInput: Locator;
   readonly enddateInput: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.accessReport);
@@ -24,10 +26,18 @@ export class AccessReportPage extends BasePage {
     this.ipAddressInput = page.getByTestId('ipAddress');
     this.startdateInput = page.getByTestId('startdate');
     this.enddateInput = page.getByTestId('enddate');
+    this.submitButton = this.frmConfigForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(userName = ''): Promise<number> {
+    if (userName) {
+      await this.userNameInput.fill(userName);
+    }
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

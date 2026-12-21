@@ -12,6 +12,8 @@ export class ProgramWiseAdvisingReportPage extends BasePage {
   readonly frmConfigForm: Locator;
   readonly semesterCodeSelect: Locator;
   readonly typeSelect: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.programWiseAdvisingReport);
@@ -20,10 +22,17 @@ export class ProgramWiseAdvisingReportPage extends BasePage {
     this.frmConfigForm = page.getByTestId('frmConfig');
     this.semesterCodeSelect = page.getByTestId('semesterCode');
     this.typeSelect = page.getByTestId('type');
+    this.submitButton = this.frmConfigForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.semesterCodeSelect);
+    await this.selectFirstValidOption(this.typeSelect);
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

@@ -21,14 +21,15 @@ test.describe('Grade Change report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Grade Change report with selected filters',
     { tag: ['@regression', '@reports', '@grade-change-report'] },
     async ({ page, gradeChangeReportPage }) => {
       await gradeChangeReportPage.goto();
-      await expect(page).toHaveURL(/report\/gradechange$/);
-      await expect(gradeChangeReportPage.mainContainer).toBeVisible();
+      const status = await gradeChangeReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getgradechangereport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

@@ -22,14 +22,15 @@ test.describe('Probation Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Probation Report with selected filters',
     { tag: ['@regression', '@reports', '@probation-report'] },
     async ({ page, probationReportPage }) => {
       await probationReportPage.goto();
-      await expect(page).toHaveURL(/report\/probation$/);
-      await expect(probationReportPage.mainContainer).toBeVisible();
+      const status = await probationReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getprobationreport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

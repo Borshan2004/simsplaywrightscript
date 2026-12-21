@@ -21,14 +21,15 @@ test.describe('Convocation Brochure Report', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Convocation Brochure Report with selected filters',
     { tag: ['@regression', '@reports', '@convocation-brochure-report'] },
     async ({ page, convocationBrochureReportPage }) => {
       await convocationBrochureReportPage.goto();
-      await expect(page).toHaveURL(/convocation\/brochureReport$/);
-      await expect(convocationBrochureReportPage.mainContainer).toBeVisible();
+      const status = await convocationBrochureReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/convocation\/brochureReport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

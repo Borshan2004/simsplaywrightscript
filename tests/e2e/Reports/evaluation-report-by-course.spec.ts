@@ -19,14 +19,15 @@ test.describe('Evaluation Report By Course', () => {
     },
   );
 
-  // Blocked on 6 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Evaluation Report By Course with selected filters',
     { tag: ['@regression', '@reports', '@evaluation-report-by-course'] },
     async ({ page, evaluationReportByCoursePage }) => {
       await evaluationReportByCoursePage.goto();
-      await expect(page).toHaveURL(/common\/evaluation$/);
-      await expect(evaluationReportByCoursePage.mainContainer).toBeVisible();
+      const status = await evaluationReportByCoursePage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/common\/evaluation\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

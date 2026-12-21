@@ -17,14 +17,15 @@ test.describe('Certificate Cancellation Report', () => {
     },
   );
 
-  // Blocked on 5 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Certificate Cancellation Report with selected filters',
     { tag: ['@regression', '@reports', '@certificate-cancellation-report'] },
     async ({ page, certificateCancellationReportPage }) => {
       await certificateCancellationReportPage.goto();
-      await expect(page).toHaveURL(/certificate\/certificateCancellationReport$/);
-      await expect(certificateCancellationReportPage.mainContainer).toBeVisible();
+      const status = await certificateCancellationReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/certificate\/certificateCancellationReport\/?$/);
+      await expect(certificateCancellationReportPage.tableDataTable).toBeVisible();
     },
   );
 });

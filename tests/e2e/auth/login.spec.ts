@@ -22,16 +22,16 @@ test.describe('RDS Advising Authentication', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on <div class="alert alert-danger"> login error banner in SIMS (see specs/01-login.md).
-  test.fixme(
+  test(
     'shows error banner for invalid credentials',
     { tag: ['@regression', '@auth'] },
-    async ({ loginPage }) => {
+    async ({ page, loginPage }) => {
       const invalidUser = buildTestUser();
 
       await loginPage.goto();
       await loginPage.login(invalidUser.username, invalidUser.password);
 
+      await expect(page).toHaveURL(/\/common\/login$/);
       await expect(loginPage.errorBanner).toBeVisible();
     },
   );

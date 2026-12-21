@@ -14,6 +14,8 @@ export class ConvocationBrochureReportPage extends BasePage {
   readonly convocationSelect: Locator;
   readonly degreeCodeSelect: Locator;
   readonly majorSelect: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.convocationBrochureReport);
@@ -24,10 +26,19 @@ export class ConvocationBrochureReportPage extends BasePage {
     this.convocationSelect = page.getByTestId('convocation');
     this.degreeCodeSelect = page.getByTestId('degreeCode');
     this.majorSelect = page.getByTestId('major');
+    this.submitButton = this.form.locator('button[name="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.yearSelect);
+    if ((await this.degreeCodeSelect.locator('option').count()) > 1) {
+      await this.selectFirstValidOption(this.degreeCodeSelect);
+    }
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

@@ -18,14 +18,18 @@ test.describe('Import New Students', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on csvfile and submit button (see specs/14-students-remaining-menu.md).
-  test.fixme(
-    'uploads new student CSV file',
+  test(
+    'prepares new student CSV upload without writing to live database',
     { tag: ['@regression', '@students', '@import-new-students'] },
     async ({ page, importNewStudentsPage }) => {
       await importNewStudentsPage.goto();
+      await importNewStudentsPage.selectFieldAndAttachCsv('studentNumber', 'new-students.csv');
+
       await expect(page).toHaveURL(/\/control\/newstudent$/);
-      await expect(importNewStudentsPage.importForm).toBeVisible();
+      await expect(importNewStudentsPage.tableSelect).toHaveValue('studentNumber');
+      await expect(importNewStudentsPage.csvFileInput).toHaveValue(/new-students\.csv$/);
+      await expect(importNewStudentsPage.saveButton).toBeVisible();
+      await expect(importNewStudentsPage.saveButton).toBeEnabled();
     },
   );
 });

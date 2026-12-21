@@ -12,6 +12,8 @@ export class CurrentlyRegisteredStudentsReportPage extends BasePage {
   readonly frmConfigForm: Locator;
   readonly semesterSelect: Locator;
   readonly departmentSelect: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.currentlyRegisteredStudentsReport);
@@ -20,10 +22,17 @@ export class CurrentlyRegisteredStudentsReportPage extends BasePage {
     this.frmConfigForm = page.getByTestId('frmConfig');
     this.semesterSelect = page.getByTestId('semester');
     this.departmentSelect = page.getByTestId('department');
+    this.submitButton = this.frmConfigForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(): Promise<number> {
+    await this.selectFirstValidOption(this.semesterSelect);
+    await this.selectFirstValidOption(this.departmentSelect);
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

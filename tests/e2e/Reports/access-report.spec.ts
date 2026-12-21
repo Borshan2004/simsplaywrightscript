@@ -21,13 +21,14 @@ test.describe('Access report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Access report with selected filters',
     { tag: ['@regression', '@reports', '@access-report'] },
     async ({ page, accessReportPage }) => {
       await accessReportPage.goto();
-      await expect(page).toHaveURL(/report\/access$/);
+      const status = await accessReportPage.generateReport('test7');
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/access\/?$/);
       await expect(accessReportPage.mainContainer).toBeVisible();
     },
   );

@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Registrar Transcript', () => {
@@ -17,14 +18,23 @@ test.describe('Registrar Transcript', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on Submit button (see specs/13-transcripts-menu.md).
-  test.fixme(
+  test(
     'submits student ID to view Registrar Transcript',
     { tag: ['@regression', '@transcripts', '@registrar-transcript'] },
     async ({ page, registrarTranscriptPage }) => {
+      const sampleStudentId = faker.string.numeric(7);
+
       await registrarTranscriptPage.goto();
-      await expect(page).toHaveURL(/\/transcript\/registrar$/);
-      await expect(registrarTranscriptPage.mainContainer).toBeVisible();
+
+      const [popup] = await Promise.all([
+        page.context().waitForEvent('page'),
+        registrarTranscriptPage.submitStudentTranscript(sampleStudentId),
+      ]);
+
+      await popup.waitForLoadState('domcontentloaded');
+      await expect(popup).toHaveURL(/\/transcript\/getRegistrar/);
+      await expect(popup).not.toHaveURL(/\/common\/login$/);
+      await popup.close();
     },
   );
 });

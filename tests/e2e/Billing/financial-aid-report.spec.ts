@@ -17,13 +17,14 @@ test.describe('Financial Aid Report', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on View button (see specs/11-billing-menu.md).
-  test.fixme(
+  test(
     'views Financial Aid Report for a selected semester',
     { tag: ['@regression', '@billing', '@financial-aid-report'] },
     async ({ page, financialAidReportPage }) => {
       await financialAidReportPage.goto();
-      await expect(page).toHaveURL(/\/financialaid\/report$/);
+      const semester = await financialAidReportPage.viewReportForFirstSemester();
+
+      await expect(page).toHaveURL(new RegExp(`/financialaid/report/${semester}$`));
       await expect(financialAidReportPage.mainContainer).toBeVisible();
     },
   );

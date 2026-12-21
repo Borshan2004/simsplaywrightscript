@@ -17,14 +17,16 @@ test.describe('Change Report', () => {
     },
   );
 
-  // Blocked on 3 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Change Report with selected filters',
     { tag: ['@regression', '@reports', '@change-report'] },
     async ({ page, changeReportPage }) => {
       await changeReportPage.goto();
+      await changeReportPage.filterTable('a');
       await expect(page).toHaveURL(/report\/changeReport$/);
-      await expect(changeReportPage.mainContainer).toBeVisible();
+      await expect(changeReportPage.dataTable).toBeVisible();
+      await expect(changeReportPage.searchInput).toHaveValue('a');
+      await expect(changeReportPage.printButton).toBeVisible();
     },
   );
 });

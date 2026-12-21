@@ -17,14 +17,14 @@ test.describe('Course Offer Setup', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on remaining setup controls (see specs/09-semester-menu.md).
-  test.fixme(
-    'saves course offer setup',
+  test(
+    'views course offer setup for a selected semester',
     { tag: ['@regression', '@semester', '@course-offer-setup'] },
     async ({ page, courseOfferSetupPage }) => {
       await courseOfferSetupPage.goto();
-      await expect(page).toHaveURL(/\/settings\/courseofferlanding$/);
-      await expect(courseOfferSetupPage.semesterSelect).toBeVisible();
+      const semester = await courseOfferSetupPage.viewSelectedSemesterOffers();
+
+      await expect(page).toHaveURL(new RegExp(`/common/offers/${semester}$`));
     },
   );
 });

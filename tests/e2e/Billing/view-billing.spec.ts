@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('View Billing', () => {
@@ -17,14 +18,26 @@ test.describe('View Billing', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on semesterID select and View/Edit/View Details buttons (see specs/11-billing-menu.md).
-  test.fixme(
+  test(
     'views billing details for a student and semester',
     { tag: ['@regression', '@billing', '@view-billing'] },
     async ({ page, viewBillingPage }) => {
+      const sampleStudentId = String(faker.number.int({ min: 1000000, max: 9999999 }));
+
       await viewBillingPage.goto();
-      await expect(page).toHaveURL(/\/common\/viewbilling$/);
-      await expect(viewBillingPage.billingForm).toBeVisible();
+
+      const [viewResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/common/viewsinglebill') && res.request().method() === 'POST',
+          { timeout: 60_000 },
+        ),
+        viewBillingPage.viewStudentBilling(sampleStudentId),
+      ]);
+
+      expect(viewResponse.status()).toBeLessThan(400);
+      await expect(page).toHaveURL(/\/common\/viewsinglebill$/);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

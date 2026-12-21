@@ -19,14 +19,15 @@ test.describe('Evaluation Report Summary', () => {
     },
   );
 
-  // Blocked on 4 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Evaluation Report Summary with selected filters',
     { tag: ['@regression', '@reports', '@evaluation-report-summary'] },
     async ({ page, evaluationReportSummaryPage }) => {
       await evaluationReportSummaryPage.goto();
-      await expect(page).toHaveURL(/common\/getFacultyEvaluationReportSummary$/);
-      await expect(evaluationReportSummaryPage.mainContainer).toBeVisible();
+      const status = await evaluationReportSummaryPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/common\/getFacultyEvaluationReportSummary\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

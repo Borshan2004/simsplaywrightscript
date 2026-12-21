@@ -18,14 +18,15 @@ test.describe('Room Utilization Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Room Utilization Report with selected filters',
     { tag: ['@regression', '@reports', '@room-utilization-report'] },
     async ({ page, roomUtilizationReportPage }) => {
       await roomUtilizationReportPage.goto();
-      await expect(page).toHaveURL(/report\/roomutilization$/);
-      await expect(roomUtilizationReportPage.mainContainer).toBeVisible();
+      const status = await roomUtilizationReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getroomutilization\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

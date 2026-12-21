@@ -17,14 +17,17 @@ test.describe('Setup Dept. Course Offering', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on submit button (see specs/08-advising-menu.md).
-  test.fixme(
-    'saves department course offering setup',
+  test(
+    'selects semester for department course offering setup without writing to live database',
     { tag: ['@regression', '@advising', '@setup-dept-course-offering'] },
     async ({ page, setupDeptCourseOfferingPage }) => {
       await setupDeptCourseOfferingPage.goto();
+      const semester = await setupDeptCourseOfferingPage.selectSemesterForOffering();
+
       await expect(page).toHaveURL(/\/settings\/secretaryoptions$/);
-      await expect(setupDeptCourseOfferingPage.semesterSelect).toBeVisible();
+      await expect(setupDeptCourseOfferingPage.semesterSelect).toHaveValue(semester);
+      await expect(setupDeptCourseOfferingPage.editButton).toBeVisible();
+      await expect(setupDeptCourseOfferingPage.editButton).toBeEnabled();
     },
   );
 });

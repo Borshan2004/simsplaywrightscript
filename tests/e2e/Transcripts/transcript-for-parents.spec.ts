@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Transcript for Parents', () => {
@@ -19,14 +20,20 @@ test.describe('Transcript for Parents', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on batch select, status select, and Submit button (see specs/13-transcripts-menu.md).
-  test.fixme(
+  test(
     'filters and generates Transcript for Parents',
     { tag: ['@regression', '@transcripts', '@transcript-for-parents'] },
     async ({ page, transcriptForParentsPage }) => {
+      const sampleStudentId = String(faker.number.int({ min: 1000000, max: 9999999 }));
+
       await transcriptForParentsPage.goto();
+
+      const { httpStatus } =
+        await transcriptForParentsPage.submitFilteredTranscript(sampleStudentId);
+
+      expect(httpStatus).toBeLessThan(400);
       await expect(page).toHaveURL(/\/transcript\/parenttranscript$/);
-      await expect(transcriptForParentsPage.mainContainer).toBeVisible();
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

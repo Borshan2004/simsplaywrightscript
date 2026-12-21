@@ -15,6 +15,8 @@ export class CgpaReportPage extends BasePage {
   readonly programSelect: Locator;
   readonly startCGPAInput: Locator;
   readonly endCGPAInput: Locator;
+  // TODO(test-id): missing id/data-testid on Submit button in SIMS.
+  readonly submitButton: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.cgpaReport);
@@ -26,10 +28,20 @@ export class CgpaReportPage extends BasePage {
     this.programSelect = page.getByTestId('program');
     this.startCGPAInput = page.getByTestId('startCGPA');
     this.endCGPAInput = page.getByTestId('endCGPA');
+    this.submitButton = this.frmConfigForm.locator('input[type="submit"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions) ===
   async waitForReady(): Promise<void> {
     await this.mainContainer.waitFor({ state: 'visible' });
+  }
+
+  async generateReport(startCgpa = '2.00', endCgpa = '4.00'): Promise<number> {
+    await this.selectFirstValidOption(this.batchSelect);
+    await this.selectFirstValidOption(this.semesterSelect);
+    await this.selectFirstValidOption(this.programSelect);
+    await this.startCGPAInput.fill(startCgpa);
+    await this.endCGPAInput.fill(endCgpa);
+    return this.submitAndAwaitPost(this.submitButton);
   }
 }

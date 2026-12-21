@@ -16,14 +16,23 @@ test.describe('Graduate Approval', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on convocation select and Submit button (see specs/14-exam-control-menu.md).
-  test.fixme(
+  test(
     'submits Graduate Approval filter by convocation',
     { tag: ['@regression', '@exam-control', '@graduate-approval'] },
     async ({ page, graduateApprovalPage }) => {
       await graduateApprovalPage.goto();
-      await expect(page).toHaveURL(/\/convocation\/degreeApplicationLanding$/);
-      await expect(graduateApprovalPage.mainContainer).toBeVisible();
+
+      const [filterResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/convocation/degreeApplication') &&
+            res.request().method() === 'POST',
+        ),
+        graduateApprovalPage.filterByConvocation(),
+      ]);
+
+      expect(filterResponse.status()).toBeLessThan(400);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

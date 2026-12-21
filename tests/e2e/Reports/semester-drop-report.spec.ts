@@ -18,14 +18,15 @@ test.describe('Semester Drop Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Semester Drop Report with selected filters',
     { tag: ['@regression', '@reports', '@semester-drop-report'] },
     async ({ page, semesterDropReportPage }) => {
       await semesterDropReportPage.goto();
-      await expect(page).toHaveURL(/report\/semesterDropReport$/);
-      await expect(semesterDropReportPage.mainContainer).toBeVisible();
+      const status = await semesterDropReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/semesterDropReport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

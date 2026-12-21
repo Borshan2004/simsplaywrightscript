@@ -18,14 +18,15 @@ test.describe('Pending Registration Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Pending Registration Report with selected filters',
     { tag: ['@regression', '@reports', '@pending-registration-report'] },
     async ({ page, pendingRegistrationReportPage }) => {
       await pendingRegistrationReportPage.goto();
-      await expect(page).toHaveURL(/report\/pendingregistration$/);
-      await expect(pendingRegistrationReportPage.mainContainer).toBeVisible();
+      const status = await pendingRegistrationReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getpendingregistration\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

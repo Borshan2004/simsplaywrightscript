@@ -16,14 +16,24 @@ test.describe('Room Schedule', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on room schedule controls (see specs/09-semester-menu.md).
-  test.fixme(
-    'views semester room schedule',
+  test(
+    'opens semester room schedule view for a selected semester',
     { tag: ['@regression', '@semester', '@room-schedule'] },
     async ({ page, roomSchedulePage }) => {
       await roomSchedulePage.goto();
-      await expect(page).toHaveURL(/\/settings\/roomschedulelanding$/);
-      await expect(roomSchedulePage.mainContainer).toBeVisible();
+
+      const [openResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/settings/semesterroomschedule') &&
+            res.request().method() === 'POST',
+          { timeout: 60_000 },
+        ),
+        roomSchedulePage.openScheduleForFirstSemester(),
+      ]);
+
+      expect(openResponse.status()).toBeLessThan(400);
+      await expect(page).toHaveURL(/\/settings\/semesterroomschedule\/?$/);
     },
   );
 });

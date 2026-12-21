@@ -16,14 +16,18 @@ test.describe('User Groups', () => {
     },
   );
 
-  // Blocked on missing content-level id / data-testid attributes on User Groups page (see specs/12-others-menu.md).
-  test.fixme(
-    'manages user group roles and permissions',
+  test(
+    'navigates to New Role creation screen without modifying roles',
     { tag: ['@regression', '@others', '@user-groups'] },
     async ({ page, userGroupsPage }) => {
       await userGroupsPage.goto();
-      await expect(page).toHaveURL(/\/user\/roles$/);
-      await expect(userGroupsPage.navMenu).toBeVisible();
+      await expect(userGroupsPage.newRoleLink).toBeVisible();
+      expect(await userGroupsPage.editRoleLinks.count()).toBeGreaterThan(0);
+
+      await userGroupsPage.openNewRole();
+
+      await expect(page).toHaveURL(/\/user\/editrole\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login$/);
     },
   );
 });

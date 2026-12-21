@@ -17,14 +17,19 @@ test.describe('Departmentwise Course Fees', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on fee inputs and save button (see specs/10-curriculum-menu.md).
-  test.fixme(
-    'updates departmentwise course fees',
+  test(
+    'updates departmentwise course fee draft values without writing to live database',
     { tag: ['@regression', '@curriculum', '@departmentwise-course-fees'] },
     async ({ page, departmentwiseCourseFeesPage }) => {
       await departmentwiseCourseFeesPage.goto();
+      const program = await departmentwiseCourseFeesPage.editFirstCourseFeeDraft('15000.00');
+
       await expect(page).toHaveURL(/\/settings\/othercoursefees\/?$/);
-      await expect(departmentwiseCourseFeesPage.courseFeesTable).toBeVisible();
+      await expect(departmentwiseCourseFeesPage.firstCourseCodeInput).toBeVisible();
+      await expect(departmentwiseCourseFeesPage.firstProgramSelect).toHaveValue(program);
+      await expect(departmentwiseCourseFeesPage.firstCourseFeeInput).toHaveValue('15000.00');
+      await expect(departmentwiseCourseFeesPage.saveButton).toBeVisible();
+      await expect(departmentwiseCourseFeesPage.saveButton).toBeEnabled();
     },
   );
 });

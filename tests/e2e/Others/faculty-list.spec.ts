@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Faculty List', () => {
@@ -17,13 +18,18 @@ test.describe('Faculty List', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on grid checkboxes, pagination, and operator selects (see specs/12-others-menu.md).
-  test.fixme(
+  test(
     'filters faculty list by faculty code',
     { tag: ['@regression', '@others', '@faculty-list'] },
-    async ({ page, facultyListPage }) => {
+    async ({ facultyListPage }) => {
+      const sampleFacultyCode = faker.string.alpha({ length: 3, casing: 'upper' });
+
       await facultyListPage.goto();
-      await expect(page).toHaveURL(/\/faculties\/?$/);
+      await facultyListPage.filterByFacultyCode(sampleFacultyCode, 'facultyCode', 'DESC');
+
+      await expect(facultyListPage.closeDetailedSearchButton).toBeVisible();
+      await expect(facultyListPage.facultyCodeInput).toHaveValue(sampleFacultyCode);
+      await expect(facultyListPage.sortOrderSelect).toHaveValue('DESC');
       await expect(facultyListPage.resultsContainer).toBeVisible();
     },
   );

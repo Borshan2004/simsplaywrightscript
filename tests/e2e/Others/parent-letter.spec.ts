@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Parent Letter', () => {
@@ -18,14 +19,30 @@ test.describe('Parent Letter', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on batch, status, signature, and submit controls (see specs/12-others-menu.md).
-  test.fixme(
+  test(
     'generates parent letter for student range',
     { tag: ['@regression', '@others', '@parent-letter'] },
     async ({ page, parentLetterPage }) => {
+      const startId = faker.string.numeric(7);
+      const endId = faker.string.numeric(7);
+      const studentId = faker.string.numeric(7);
+
       await parentLetterPage.goto();
-      await expect(page).toHaveURL(/\/common\/parentletter$/);
-      await expect(parentLetterPage.startIdInput).toBeVisible();
+
+      const [popup] = await Promise.all([
+        page.context().waitForEvent('page'),
+        parentLetterPage.generateParentLetter(
+          startId,
+          endId,
+          studentId,
+          'Automated parent letter verification body',
+        ),
+      ]);
+
+      await popup.waitForLoadState('domcontentloaded');
+      await expect(popup).toHaveURL(/\/common\/getparentletter/);
+      await expect(popup).not.toHaveURL(/\/common\/login$/);
+      await popup.close();
     },
   );
 });

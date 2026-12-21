@@ -19,14 +19,15 @@ test.describe('Valedictorian Report', () => {
     },
   );
 
-  // Blocked on 2 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Valedictorian Report with selected filters',
     { tag: ['@regression', '@reports', '@valedictorian-report'] },
     async ({ page, valedictorianReportPage }) => {
       await valedictorianReportPage.goto();
-      await expect(page).toHaveURL(/convocation\/valedictorianReport$/);
-      await expect(valedictorianReportPage.mainContainer).toBeVisible();
+      const status = await valedictorianReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/convocation\/valedictorianReport\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });

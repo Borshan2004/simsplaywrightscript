@@ -16,14 +16,19 @@ test.describe('Import Pre-advised Courses', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on csvfile and submit button (see specs/14-students-remaining-menu.md).
-  test.fixme(
-    'uploads pre-advised courses CSV file',
+  test(
+    'prepares pre-advised courses CSV upload without writing to live database',
     { tag: ['@regression', '@students', '@import-pre-advised-courses'] },
     async ({ page, importPreAdvisedCoursesPage }) => {
       await importPreAdvisedCoursesPage.goto();
+      await importPreAdvisedCoursesPage.attachCsv('pre-advised-courses.csv');
+
       await expect(page).toHaveURL(/\/control\/importpreadvising$/);
-      await expect(importPreAdvisedCoursesPage.importForm).toBeVisible();
+      await expect(importPreAdvisedCoursesPage.csvFileInput).toHaveValue(
+        /pre-advised-courses\.csv$/,
+      );
+      await expect(importPreAdvisedCoursesPage.saveButton).toBeVisible();
+      await expect(importPreAdvisedCoursesPage.saveButton).toBeEnabled();
     },
   );
 });

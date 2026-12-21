@@ -16,14 +16,22 @@ test.describe('Room Settings', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on room settings controls (see specs/09-semester-menu.md).
-  test.fixme(
-    'updates semester room settings',
+  test(
+    'opens semester room settings view for a selected semester',
     { tag: ['@regression', '@semester', '@room-settings'] },
     async ({ page, roomSettingsPage }) => {
       await roomSettingsPage.goto();
-      await expect(page).toHaveURL(/\/settings\/semesterroomlanding$/);
-      await expect(roomSettingsPage.mainContainer).toBeVisible();
+
+      const [openResponse] = await Promise.all([
+        page.waitForResponse(
+          (res) =>
+            res.url().includes('/settings/semesterroom') && res.request().method() === 'POST',
+        ),
+        roomSettingsPage.openSettingsForFirstSemester(),
+      ]);
+
+      expect(openResponse.status()).toBeLessThan(400);
+      await expect(page).toHaveURL(/\/settings\/semesterroom\/?$/);
     },
   );
 });

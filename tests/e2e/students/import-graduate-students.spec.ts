@@ -16,14 +16,17 @@ test.describe('Import Graduate Students', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on csvfile and submit button (see specs/14-students-remaining-menu.md).
-  test.fixme(
-    'uploads graduate students CSV file',
+  test(
+    'prepares graduate students CSV upload without writing to live database',
     { tag: ['@regression', '@students', '@import-graduate-students'] },
     async ({ page, importGraduateStudentsPage }) => {
       await importGraduateStudentsPage.goto();
+      await importGraduateStudentsPage.attachCsv('graduate-students.csv');
+
       await expect(page).toHaveURL(/\/control\/gradstudent$/);
-      await expect(importGraduateStudentsPage.importForm).toBeVisible();
+      await expect(importGraduateStudentsPage.csvFileInput).toHaveValue(/graduate-students\.csv$/);
+      await expect(importGraduateStudentsPage.saveButton).toBeVisible();
+      await expect(importGraduateStudentsPage.saveButton).toBeEnabled();
     },
   );
 });

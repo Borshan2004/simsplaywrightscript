@@ -17,14 +17,23 @@ test.describe('Add New Section', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attributes on section form inputs (see specs/08-advising-menu.md).
-  test.fixme(
-    'adds a new course section',
+  test(
+    'fills new section fields and appends a section row without writing to live database',
     { tag: ['@regression', '@advising', '@add-new-section'] },
     async ({ page, addNewSectionPage }) => {
       await addNewSectionPage.goto();
+
+      const initialRows = await addNewSectionPage.courseInputs.count();
+      const semester = await addNewSectionPage.fillFirstRowAndAddRow('CSE115', '99', 'TBA', '40');
+
       await expect(page).toHaveURL(/\/common\/addsection$/);
-      await expect(addNewSectionPage.sectionTable).toBeVisible();
+      await expect(addNewSectionPage.semesterSelect).toHaveValue(semester);
+      await expect(addNewSectionPage.firstCourseInput).toHaveValue('CSE115');
+      await expect(addNewSectionPage.firstSectionInput).toHaveValue('99');
+      await expect(addNewSectionPage.firstFacultyInput).toHaveValue('TBA');
+      await expect(addNewSectionPage.firstCountsInput).toHaveValue('40');
+      expect(await addNewSectionPage.courseInputs.count()).toBeGreaterThan(initialRows);
+      await expect(addNewSectionPage.saveButton).toBeVisible();
     },
   );
 });

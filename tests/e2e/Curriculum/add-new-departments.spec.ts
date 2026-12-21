@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@fixtures';
 
 test.describe('Add New Departments', () => {
@@ -20,14 +21,24 @@ test.describe('Add New Departments', () => {
     },
   );
 
-  // Blocked on missing id / data-testid attribute on submit button (see specs/10-curriculum-menu.md).
-  test.fixme(
-    'creates a new department',
+  test(
+    'fills Add New Departments fields without writing to live database',
     { tag: ['@regression', '@curriculum', '@add-new-departments'] },
     async ({ page, addNewDepartmentsPage }) => {
+      const code = faker.string.alpha({ length: 3, casing: 'upper' });
+      const name = `Department of ${faker.word.noun()}`;
+      const chairEmail = faker.internet.email().toLowerCase();
+
       await addNewDepartmentsPage.goto();
+      await addNewDepartmentsPage.fillDepartmentDraft(code, name, 'Chair', chairEmail);
+
       await expect(page).toHaveURL(/\/department\/deptAdd\/0$/);
-      await expect(addNewDepartmentsPage.departmentFormContainer).toBeVisible();
+      await expect(addNewDepartmentsPage.departmentCodeInput).toHaveValue(code);
+      await expect(addNewDepartmentsPage.departmentNameInput).toHaveValue(name);
+      await expect(addNewDepartmentsPage.departmentSalutationInput).toHaveValue('Chair');
+      await expect(addNewDepartmentsPage.departmentChairEmailInput).toHaveValue(chairEmail);
+      await expect(addNewDepartmentsPage.saveButton).toBeVisible();
+      await expect(addNewDepartmentsPage.saveButton).toBeEnabled();
     },
   );
 });

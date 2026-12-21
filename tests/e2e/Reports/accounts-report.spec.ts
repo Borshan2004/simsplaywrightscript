@@ -18,14 +18,15 @@ test.describe('Accounts Report', () => {
     },
   );
 
-  // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
-  test.fixme(
+  test(
     'generates Accounts Report with selected filters',
     { tag: ['@regression', '@reports', '@accounts-report'] },
     async ({ page, accountsReportPage }) => {
       await accountsReportPage.goto();
-      await expect(page).toHaveURL(/report\/accounts$/);
-      await expect(accountsReportPage.mainContainer).toBeVisible();
+      const status = await accountsReportPage.generateReport();
+      expect(status).toBeLessThan(400);
+      await expect(page).toHaveURL(/report\/getaccounts\/?$/);
+      await expect(page).not.toHaveURL(/\/common\/login/);
     },
   );
 });
