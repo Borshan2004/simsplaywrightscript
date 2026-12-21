@@ -3,6 +3,28 @@ import { BasePage } from './BasePage';
 import { NavbarComponent } from '@components/NavbarComponent';
 import { TableComponent } from '@components/TableComponent';
 import { ROUTES } from '@config/routes';
+import { TIMEOUTS } from '@config/timeouts';
+
+export type StudentRowAction =
+  | 'viewBasic'
+  | 'viewDetail'
+  | 'editBasic'
+  | 'editContact'
+  | 'editWaiver'
+  | 'editStatus'
+  | 'hold'
+  | 'editCreditLimit';
+
+const ROW_ACTION_HREF_PART: Record<StudentRowAction, string> = {
+  viewBasic: '/students/basicview/',
+  viewDetail: '/students/detailview/',
+  editBasic: '/students/insertionupdate_edit_basic/',
+  editContact: '/students/insertionupdate_edit_contact/',
+  editWaiver: '/students/insertionupdate_edit_waiver/',
+  editStatus: '/students/insertionupdate_edit_status/',
+  hold: '/students/onHold/',
+  editCreditLimit: '/students/editCourseLimit/',
+};
 
 export class StudentsPage extends BasePage {
   // === ZONE 1: Composed Reusable Components ===
@@ -26,7 +48,10 @@ export class StudentsPage extends BasePage {
   readonly sortOrderSelect: Locator;
   readonly addSortButton: Locator;
   readonly searchButton: Locator;
+  readonly addStudentButton: Locator;
   readonly resultsContainer: Locator;
+  readonly firstResultRow: Locator;
+  readonly firstRowDeleteIcon: Locator;
 
   constructor(page: Page) {
     super(page, ROUTES.students);
@@ -49,7 +74,13 @@ export class StudentsPage extends BasePage {
     this.sortOrderSelect = page.getByTestId('sortOrder');
     this.addSortButton = page.getByTestId('addSort');
     this.searchButton = page.getByTestId('outerSearchButton');
+    // TODO(test-id): duplicate id="outerSearchAddButton" on wrapper div and input in SIMS
+    this.addStudentButton = page.locator('input#outerSearchAddButton');
     this.resultsContainer = page.getByTestId('flexiGridOuterDiv');
+    // TODO(test-id): third-party widget (Flexigrid) renders rows without data-testid
+    this.firstResultRow = page.getByTestId('flexGrid').locator('tbody tr').first();
+    // TODO(test-id): missing id/data-testid on row delete icon in SIMS
+    this.firstRowDeleteIcon = this.firstResultRow.locator('img[src*="deletesmall.png"]');
   }
 
   // === ZONE 3: Business Actions (Zero expect() assertions here) ===
@@ -81,5 +112,25 @@ export class StudentsPage extends BasePage {
 
   async submitSearch(): Promise<void> {
     await this.searchButton.click();
+  }
+
+  async clickAddStudent(): Promise<void> {
+    await this.addStudentButton.click({ timeout: TIMEOUTS.long * 2 });
+  }
+
+  async waitForResults(): Promise<void> {
+    await this.firstResultRow.waitFor({ state: 'visible', timeout: TIMEOUTS.long });
+  }
+
+  /**
+   * Returns the locator for a specific action link in the first student row.
+   */
+  getFirstRowAction(action: StudentRowAction): Locator {
+    // TODO(test-id): third-party widget (Flexigrid) action links lack id/data-testid
+    return this.firstResultRow.locator(`a[href*="${ROW_ACTION_HREF_PART[action]}"]`);
+  }
+
+  async triggerFirstRowAction(action: StudentRowAction): Promise<void> {
+    await this.getFirstRowAction(action).click({ timeout: TIMEOUTS.long * 2 });
   }
 }
