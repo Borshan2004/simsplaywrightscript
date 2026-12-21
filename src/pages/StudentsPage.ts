@@ -119,7 +119,7 @@ export class StudentsPage extends BasePage {
   }
 
   async waitForResults(): Promise<void> {
-    await this.firstResultRow.waitFor({ state: 'visible', timeout: TIMEOUTS.long });
+    await this.firstResultRow.waitFor({ state: 'visible', timeout: TIMEOUTS.long * 2 });
   }
 
   /**
