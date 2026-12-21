@@ -5,11 +5,7 @@ import { TableComponent } from '@components/TableComponent';
 import { ROUTES } from '@config/routes';
 import { TIMEOUTS } from '@config/timeouts';
 
-export type GraduateRowAction =
-  | 'viewBasic'
-  | 'viewDetail'
-  | 'editInfo'
-  | 'editGraduateBasic';
+export type GraduateRowAction = 'viewBasic' | 'viewDetail' | 'editInfo' | 'editGraduateBasic';
 
 const ROW_ACTION_HREF_PART: Record<GraduateRowAction, string> = {
   viewBasic: '/students/basicview/',

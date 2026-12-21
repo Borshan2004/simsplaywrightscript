@@ -17,20 +17,20 @@ Covers the remaining 8 screens under the **Students** navigation menu that were 
 
 ## Audited Test-ID Table (`getByTestId` with `TEST_ID_ATTRIBUTE=id`)
 
-| Screen | Element | POM | `id` Attribute Value | Status |
-| --- | --- | --- | --- | --- |
-| Import New Students | Import form | `ImportNewStudentsPage` | `frmConfig` | Verified on live DOM |
-| Import New Students | Target table select | `ImportNewStudentsPage` | `select` | Verified on live DOM |
-| Import New Students | Fields multi-select | `ImportNewStudentsPage` | `fields` | Verified on live DOM |
-| Import Graduate Students | Import form | `ImportGraduateStudentsPage` | `frmConfig` | Verified on live DOM |
-| Import Course Waivers | Import form | `ImportCourseWaiversPage` | `frmConfig` | Verified on live DOM |
-| Import Pre-advised Courses | Import form | `ImportPreAdvisedCoursesPage` | `frmConfig` | Verified on live DOM |
-| Student Course Analysis | Main container | `StudentCourseAnalysisPage` | `main-container` | Verified on live DOM |
-| Import Student From Admission Server | Main container | `ImportStudentFromAdmissionServerPage` | `main-container` | Verified on live DOM |
-| Import Student From Admission Server | Import type select | `ImportStudentFromAdmissionServerPage` | `type` | Verified on live DOM |
-| Class Attendance | Main container | `ClassAttendancePage` | `main-container` | Verified on live DOM |
-| Convocation Image Upload | Search form | `ConvocationImageUploadPage` | `frmbill` | Verified on live DOM |
-| Convocation Image Upload | Student ID input | `ConvocationImageUploadPage` | `studentID` | Verified on live DOM |
+| Screen                               | Element             | POM                                    | `id` Attribute Value | Status               |
+| ------------------------------------ | ------------------- | -------------------------------------- | -------------------- | -------------------- |
+| Import New Students                  | Import form         | `ImportNewStudentsPage`                | `frmConfig`          | Verified on live DOM |
+| Import New Students                  | Target table select | `ImportNewStudentsPage`                | `select`             | Verified on live DOM |
+| Import New Students                  | Fields multi-select | `ImportNewStudentsPage`                | `fields`             | Verified on live DOM |
+| Import Graduate Students             | Import form         | `ImportGraduateStudentsPage`           | `frmConfig`          | Verified on live DOM |
+| Import Course Waivers                | Import form         | `ImportCourseWaiversPage`              | `frmConfig`          | Verified on live DOM |
+| Import Pre-advised Courses           | Import form         | `ImportPreAdvisedCoursesPage`          | `frmConfig`          | Verified on live DOM |
+| Student Course Analysis              | Main container      | `StudentCourseAnalysisPage`            | `main-container`     | Verified on live DOM |
+| Import Student From Admission Server | Main container      | `ImportStudentFromAdmissionServerPage` | `main-container`     | Verified on live DOM |
+| Import Student From Admission Server | Import type select  | `ImportStudentFromAdmissionServerPage` | `type`               | Verified on live DOM |
+| Class Attendance                     | Main container      | `ClassAttendancePage`                  | `main-container`     | Verified on live DOM |
+| Convocation Image Upload             | Search form         | `ConvocationImageUploadPage`           | `frmbill`            | Verified on live DOM |
+| Convocation Image Upload             | Student ID input    | `ConvocationImageUploadPage`           | `studentID`          | Verified on live DOM |
 
 ## Missing Test-IDs Flagged for Frontend Addition
 

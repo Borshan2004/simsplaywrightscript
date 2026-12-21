@@ -7,12 +7,12 @@
 
 ## Audited Grades Menu Screens
 
-| # | Menu Item | Route Key | Spec File | POM Class | Verified `id`s (`getByTestId`) | Missing IDs |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Enter New Grade | `enterGrade` | `enter-grade.spec.ts` | `EnterGradePage` | `main-container`, `userPassword` (on `/common/superpassword`) | 2 controls (`frm` form, `Verify` submit button); inner screen gated by superpassword |
-| 2 | Edit Grade | `editGrade` | `edit-grade.spec.ts` | `EditGradePage` | `main-container`, `userPassword` (on `/common/superpassword`) | 2 controls (`frm` form, `Verify` submit button); inner screen gated by superpassword |
-| 3 | Grade Sheets | `gradeSheets` | `grade-sheets.spec.ts` | `GradeSheetsPage` | `main-container`, `userPassword` (on `/common/superpassword`) | 2 controls (`frm` form, `Verify` submit button); inner screen gated by superpassword |
-| 4 | Transcript Edit | `transcriptEdit` | `transcript-edit.spec.ts` | `TranscriptEditPage` | `main-container`, `userPassword` (on `/common/superpassword`) | 2 controls (`frm` form, `Verify` submit button); inner screen gated by superpassword |
+| #   | Menu Item       | Route Key        | Spec File                 | POM Class            | Verified `id`s (`getByTestId`)                                | Missing IDs                                                                          |
+| --- | --------------- | ---------------- | ------------------------- | -------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 1   | Enter New Grade | `enterGrade`     | `enter-grade.spec.ts`     | `EnterGradePage`     | `main-container`, `userPassword` (on `/common/superpassword`) | 2 controls (`frm` form, `Verify` submit button); inner screen gated by superpassword |
+| 2   | Edit Grade      | `editGrade`      | `edit-grade.spec.ts`      | `EditGradePage`      | `main-container`, `userPassword` (on `/common/superpassword`) | 2 controls (`frm` form, `Verify` submit button); inner screen gated by superpassword |
+| 3   | Grade Sheets    | `gradeSheets`    | `grade-sheets.spec.ts`    | `GradeSheetsPage`    | `main-container`, `userPassword` (on `/common/superpassword`) | 2 controls (`frm` form, `Verify` submit button); inner screen gated by superpassword |
+| 4   | Transcript Edit | `transcriptEdit` | `transcript-edit.spec.ts` | `TranscriptEditPage` | `main-container`, `userPassword` (on `/common/superpassword`) | 2 controls (`frm` form, `Verify` submit button); inner screen gated by superpassword |
 
 ## Missing Test-IDs Flagged for Frontend Addition
 

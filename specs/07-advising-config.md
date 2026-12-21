@@ -26,10 +26,10 @@
 
 ## Audited Test-ID Table (`getByTestId` with `TEST_ID_ATTRIBUTE=id`)
 
-| Element | POM / Component | `id` Attribute Value | Status |
-| --- | --- | --- | --- |
-| Navbar container | `NavbarComponent` | `navbar` | Verified on live DOM |
-| Advising Configuration form | `AdvisingConfigPage` | `frmConfig` | Verified on live DOM |
+| Element                     | POM / Component      | `id` Attribute Value | Status               |
+| --------------------------- | -------------------- | -------------------- | -------------------- |
+| Navbar container            | `NavbarComponent`    | `navbar`             | Verified on live DOM |
+| Advising Configuration form | `AdvisingConfigPage` | `frmConfig`          | Verified on live DOM |
 
 ## Missing Test-IDs Flagged for Frontend Addition
 
@@ -57,7 +57,7 @@ Under the Strict Locator Law (`getByTestId` only; no CSS, XPath, text, role, or 
    - Navigate with cached `storageState` to `ROUTES.advisingConfig` (`control/config`).
    - Assert URL matches `/\/control\/config$/` and `advisingConfigPage.configForm` (`frmConfig`) is visible.
 
-2. **Fill All Advising Configuration Blocks and Save (`@regression @advising @advising-config`)** *(Blocked pending missing `id`/`data-testid` attributes)*
+2. **Fill All Advising Configuration Blocks and Save (`@regression @advising @advising-config`)** _(Blocked pending missing `id`/`data-testid` attributes)_
    - Navigate to `ROUTES.advisingConfig`.
    - Select department, current semester, next semester, last semester, toggle radio options (`studentAdvising`, `facultyAdvising`, `finalGradeSubmission`, `facultyEvaluation`), fill `advisingMessage`, and click Save.
    - Assert `POST /control/saveconfig/` succeeds (`status < 400`) and configuration values persist on reload.

@@ -6,16 +6,16 @@
 
 ## Audited Transcripts Menu Screens
 
-| # | Menu Item | Route Key | Spec File | POM Class | Verified `id`s (`getByTestId`) | Missing IDs |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Official Transcript | `officialTranscript` | `official-transcript.spec.ts` | `OfficialTranscriptPage` | `main-container` | `form`, `input[name="studentid"]`, `input[type="submit"][value=" Submit "]` |
-| 2 | Unofficial Transcript | `unofficialTranscript` | `unofficial-transcript.spec.ts` | `UnofficialTranscriptPage` | `main-container`, `studentID` | `form`, `input[type="submit"][value=" Submit "]` |
-| 3 | Registrar Transcript | `registrarTranscript` | `registrar-transcript.spec.ts` | `RegistrarTranscriptPage` | `main-container`, `studentID` | `form`, `input[type="submit"][value=" Submit "]` |
-| 4 | General Transcript | `generalTranscript` | `general-transcript.spec.ts` | `GeneralTranscriptPage` | `main-container`, `studentID` | `form`, `input[type="submit"][value=" Submit "]` |
-| 5 | Transcript for Parents | `transcriptForParents` | `transcript-for-parents.spec.ts` | `TranscriptForParentsPage` | `main-container`, `startID`, `endID`, `all` | `form`, `select[name="batch"]`, `select[name="status"]`, `input[type="submit"][value=" Submit "]` |
-| 6 | Financial Aid Transcript | `financialAidTranscript` | `financial-aid-transcript.spec.ts` | `FinancialAidTranscriptPage` | `main-container`, `studentID` | `form`, `input[type="submit"][value=" Submit "]` |
-| 7 | Transcript for Analysis | `transcriptForAnalysis` | `transcript-for-analysis.spec.ts` | `TranscriptForAnalysisPage` | `main-container`, `studentID` | `form`, `input[type="submit"][value=" Submit "]` |
-| 8 | Transcript Envelope | `transcriptEnvelope` | `transcript-envelope.spec.ts` | `TranscriptEnvelopePage` | `main-container` | `form`, `input[name^="printopt"]`, `input[name^="copies"]`, submit button |
+| #   | Menu Item                | Route Key                | Spec File                          | POM Class                    | Verified `id`s (`getByTestId`)              | Missing IDs                                                                                       |
+| --- | ------------------------ | ------------------------ | ---------------------------------- | ---------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1   | Official Transcript      | `officialTranscript`     | `official-transcript.spec.ts`      | `OfficialTranscriptPage`     | `main-container`                            | `form`, `input[name="studentid"]`, `input[type="submit"][value=" Submit "]`                       |
+| 2   | Unofficial Transcript    | `unofficialTranscript`   | `unofficial-transcript.spec.ts`    | `UnofficialTranscriptPage`   | `main-container`, `studentID`               | `form`, `input[type="submit"][value=" Submit "]`                                                  |
+| 3   | Registrar Transcript     | `registrarTranscript`    | `registrar-transcript.spec.ts`     | `RegistrarTranscriptPage`    | `main-container`, `studentID`               | `form`, `input[type="submit"][value=" Submit "]`                                                  |
+| 4   | General Transcript       | `generalTranscript`      | `general-transcript.spec.ts`       | `GeneralTranscriptPage`      | `main-container`, `studentID`               | `form`, `input[type="submit"][value=" Submit "]`                                                  |
+| 5   | Transcript for Parents   | `transcriptForParents`   | `transcript-for-parents.spec.ts`   | `TranscriptForParentsPage`   | `main-container`, `startID`, `endID`, `all` | `form`, `select[name="batch"]`, `select[name="status"]`, `input[type="submit"][value=" Submit "]` |
+| 6   | Financial Aid Transcript | `financialAidTranscript` | `financial-aid-transcript.spec.ts` | `FinancialAidTranscriptPage` | `main-container`, `studentID`               | `form`, `input[type="submit"][value=" Submit "]`                                                  |
+| 7   | Transcript for Analysis  | `transcriptForAnalysis`  | `transcript-for-analysis.spec.ts`  | `TranscriptForAnalysisPage`  | `main-container`, `studentID`               | `form`, `input[type="submit"][value=" Submit "]`                                                  |
+| 8   | Transcript Envelope      | `transcriptEnvelope`     | `transcript-envelope.spec.ts`      | `TranscriptEnvelopePage`     | `main-container`                            | `form`, `input[name^="printopt"]`, `input[name^="copies"]`, submit button                         |
 
 ## Missing Test-IDs Flagged for Frontend Addition
 

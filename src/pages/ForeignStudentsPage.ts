@@ -6,11 +6,7 @@ import { ROUTES } from '@config/routes';
 import { TIMEOUTS } from '@config/timeouts';
 
 export type ForeignStudentRowAction =
-  | 'viewBasic'
-  | 'viewDetail'
-  | 'editInfo'
-  | 'hold'
-  | 'editCreditLimit';
+  'viewBasic' | 'viewDetail' | 'editInfo' | 'hold' | 'editCreditLimit';
 
 const ROW_ACTION_HREF_PART: Record<ForeignStudentRowAction, string> = {
   viewBasic: '/students/basicview/',

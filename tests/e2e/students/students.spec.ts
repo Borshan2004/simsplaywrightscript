@@ -137,11 +137,11 @@ test.describe('Current Students Directory', () => {
       `row action "${label}" navigates to expected student screen`,
       { tag: ['@regression', '@students'] },
       async ({ page, studentsPage }) => {
-      await studentsPage.goto();
-      await studentsPage.waitForResults();
-      await expect(studentsPage.getFirstRowAction(action)).toBeVisible();
+        await studentsPage.goto();
+        await studentsPage.waitForResults();
+        await expect(studentsPage.getFirstRowAction(action)).toBeVisible();
 
-      await studentsPage.triggerFirstRowAction(action);
+        await studentsPage.triggerFirstRowAction(action);
 
         await expect(page).toHaveURL(urlPattern);
       },

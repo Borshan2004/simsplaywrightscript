@@ -1,12 +1,12 @@
 import { expect, test } from '@fixtures';
 
-test.describe('Dean\'s List', () => {
+test.describe("Dean's List", () => {
   test.beforeEach(({ page }) => {
     page.setDefaultNavigationTimeout(60_000);
   });
 
   test(
-    'loads Dean\'s List page with cached authenticated session',
+    "loads Dean's List page with cached authenticated session",
     { tag: ['@smoke', '@reports', '@deans-list'] },
     async ({ page, deansListReportPage }) => {
       await deansListReportPage.goto();
@@ -21,7 +21,7 @@ test.describe('Dean\'s List', () => {
 
   // Blocked on 1 control(s) missing id / data-testid attributes (see specs/11-reports-menu.md).
   test.fixme(
-    'generates Dean\'s List with selected filters',
+    "generates Dean's List with selected filters",
     { tag: ['@regression', '@reports', '@deans-list'] },
     async ({ page, deansListReportPage }) => {
       await deansListReportPage.goto();

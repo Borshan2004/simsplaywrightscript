@@ -15,31 +15,31 @@
 
 ## Audited Test-ID Table (`getByTestId` with `TEST_ID_ATTRIBUTE=id`)
 
-| Element | POM / Component | `id` Attribute Value | Status |
-| --- | --- | --- | --- |
-| Student ID input | `GraduatesPage` | `studentNumber` | Verified on live DOM |
-| Detailed Search button | `GraduatesPage` | `openExtra` | Verified on live DOM |
-| Close Detailed Search button | `GraduatesPage` | `closeExtra` | Verified on live DOM |
-| Department select | `GraduatesPage` | `studentDepartment` | Verified on live DOM |
-| Entry Term select | `GraduatesPage` | `entryTerm` | Verified on live DOM |
-| Enrolled Degree select | `GraduatesPage` | `degreeEnrolled` | Verified on live DOM |
-| Student Name input | `GraduatesPage` | `studentName` | Verified on live DOM |
-| Sort By select | `GraduatesPage` | `orderBy` | Verified on live DOM |
-| Sort Order select | `GraduatesPage` | `sortOrder` | Verified on live DOM |
-| Add Sort criterion button (`+`) | `GraduatesPage` | `addSort` | Verified on live DOM |
-| Search submit button | `GraduatesPage` | `outerSearchButton` | Verified on live DOM |
-| Results grid outer container | `GraduatesPage` | `flexiGridOuterDiv` | Verified on live DOM |
-| Results grid table | `TableComponent` | `flexGrid` | Verified on live DOM |
+| Element                         | POM / Component  | `id` Attribute Value | Status               |
+| ------------------------------- | ---------------- | -------------------- | -------------------- |
+| Student ID input                | `GraduatesPage`  | `studentNumber`      | Verified on live DOM |
+| Detailed Search button          | `GraduatesPage`  | `openExtra`          | Verified on live DOM |
+| Close Detailed Search button    | `GraduatesPage`  | `closeExtra`         | Verified on live DOM |
+| Department select               | `GraduatesPage`  | `studentDepartment`  | Verified on live DOM |
+| Entry Term select               | `GraduatesPage`  | `entryTerm`          | Verified on live DOM |
+| Enrolled Degree select          | `GraduatesPage`  | `degreeEnrolled`     | Verified on live DOM |
+| Student Name input              | `GraduatesPage`  | `studentName`        | Verified on live DOM |
+| Sort By select                  | `GraduatesPage`  | `orderBy`            | Verified on live DOM |
+| Sort Order select               | `GraduatesPage`  | `sortOrder`          | Verified on live DOM |
+| Add Sort criterion button (`+`) | `GraduatesPage`  | `addSort`            | Verified on live DOM |
+| Search submit button            | `GraduatesPage`  | `outerSearchButton`  | Verified on live DOM |
+| Results grid outer container    | `GraduatesPage`  | `flexiGridOuterDiv`  | Verified on live DOM |
+| Results grid table              | `TableComponent` | `flexGrid`           | Verified on live DOM |
 
 ## Row Actions Column Audit (`#flexGrid tbody tr td:last-child`)
 
-| # | Action | Live DOM Markup / Target | Expected Route / Handler | Live Status |
-| --- | --- | --- | --- | --- |
-| 1 | View Basic Information | `<a title="View Basic Information" href=".../students/basicview/<id>">` | `/students/basicview/<id>` | HTTP 200 (`Student Basic Info \| SIMS`) |
-| 2 | View Detail Information | `<a title="View Detail Information" href=".../students/detailview/<id>">` | `/students/detailview/<id>` | HTTP 200 (`Student's Detail Information \| SIMS`) |
-| 3 | Edit Info | `<a title="Edit Info" href=".../graduates/insertionupdate/<id>/<id>">` | `/graduates/insertionupdate/<id>/<id>` | HTTP 200 (`North South University \| SIMS`) |
-| 4 | Delete | `<a title="Delete" href="#" class="ajaxDelete" onclick="javascript: delete_row(&quot;Delete&quot;,&quot;<id>&quot;)">` | `delete_row("Delete", "<id>")` | Present (valid `<a>` handler; not invoked to avoid data mutation) |
-| 5 | Edit Graduate Basic | `<a title="Edit Graduate Basic" href=".../students/editGraduateBasic/<id>">` | `/students/editGraduateBasic/<id>` | HTTP 200 (`North South University \| SIMS`) |
+| #   | Action                  | Live DOM Markup / Target                                                                                               | Expected Route / Handler               | Live Status                                                       |
+| --- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------- |
+| 1   | View Basic Information  | `<a title="View Basic Information" href=".../students/basicview/<id>">`                                                | `/students/basicview/<id>`             | HTTP 200 (`Student Basic Info \| SIMS`)                           |
+| 2   | View Detail Information | `<a title="View Detail Information" href=".../students/detailview/<id>">`                                              | `/students/detailview/<id>`            | HTTP 200 (`Student's Detail Information \| SIMS`)                 |
+| 3   | Edit Info               | `<a title="Edit Info" href=".../graduates/insertionupdate/<id>/<id>">`                                                 | `/graduates/insertionupdate/<id>/<id>` | HTTP 200 (`North South University \| SIMS`)                       |
+| 4   | Delete                  | `<a title="Delete" href="#" class="ajaxDelete" onclick="javascript: delete_row(&quot;Delete&quot;,&quot;<id>&quot;)">` | `delete_row("Delete", "<id>")`         | Present (valid `<a>` handler; not invoked to avoid data mutation) |
+| 5   | Edit Graduate Basic     | `<a title="Edit Graduate Basic" href=".../students/editGraduateBasic/<id>">`                                           | `/students/editGraduateBasic/<id>`     | HTTP 200 (`North South University \| SIMS`)                       |
 
 ## Missing / Duplicate Test-IDs Flagged for Frontend Addition
 

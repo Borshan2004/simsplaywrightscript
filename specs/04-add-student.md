@@ -15,33 +15,33 @@
 
 ## Audited Test-ID Table (`getByTestId` with `TEST_ID_ATTRIBUTE=id`)
 
-| Element | POM / Component | `id` Attribute Value | Required | Status |
-| --- | --- | --- | --- | --- |
-| Photo file input | `AddStudentPage` | `fileToUpload` | Yes | Verified on live DOM |
-| Upload photo button | `AddStudentPage` | `buttonUpload` | No | Verified on live DOM |
-| Student ID input | `AddStudentPage` | `studentNumber` | Yes | Verified on live DOM |
-| Status select | `AddStudentPage` | `studentStatus` | Yes | Verified on live DOM |
-| Department select | `AddStudentPage` | `studentDepartment` | Yes | Verified on live DOM |
-| Initial select | `AddStudentPage` | `studentInitial` | No | Verified on live DOM |
-| First Name input | `AddStudentPage` | `studentFirstName` | Yes | Verified on live DOM |
-| Middle Name input | `AddStudentPage` | `studentMiddleName` | No | Verified on live DOM |
-| Last Name input | `AddStudentPage` | `studentLastName` | No | Verified on live DOM |
-| Birth Date / Month / Year | `AddStudentPage` | `birthDate`, `birthMonth`, `birthYear` | No | Verified on live DOM |
-| Degree Enrolled select | `AddStudentPage` | `degreeEnrolled` | No | Verified on live DOM |
-| Entry Year / Term selects | `AddStudentPage` | `entryYear`, `entryTerm` | No | Verified on live DOM |
-| Personal Email input | `AddStudentPage` | `personalEmail` | No | Verified on live DOM |
-| Mobile Number input | `AddStudentPage` | `mobileNumber` | Yes | Verified on live DOM |
-| Current Status select | `AddStudentPage` | `currentStatus` | No | Verified on live DOM |
-| Marital Status / Blood Group | `AddStudentPage` | `maritalStatus`, `bloodGroup` | No | Verified on live DOM |
-| Sex radio (`M` / `F`) | `AddStudentPage` | `sexMale`, `sexFemale` | Yes | Verified on live DOM |
-| Citizenship / Phone / PostCode / City | `AddStudentPage` | `citizenship`, `studentPhone`, `studentPostCode`, `studentCity` | No | Verified on live DOM |
-| Mailing Address textarea | `AddStudentPage` | `studentMailingAddress` | Yes | Verified on live DOM |
-| Father's Name input | `AddStudentPage` | `fatherName` | Yes | Verified on live DOM |
-| Guardian/Parent Name input | `AddStudentPage` | `parentName` | No | Verified on live DOM |
-| Mother's Name input | `AddStudentPage` | `motherName` | Yes | Verified on live DOM |
+| Element                                 | POM / Component  | `id` Attribute Value                                                | Required          | Status               |
+| --------------------------------------- | ---------------- | ------------------------------------------------------------------- | ----------------- | -------------------- |
+| Photo file input                        | `AddStudentPage` | `fileToUpload`                                                      | Yes               | Verified on live DOM |
+| Upload photo button                     | `AddStudentPage` | `buttonUpload`                                                      | No                | Verified on live DOM |
+| Student ID input                        | `AddStudentPage` | `studentNumber`                                                     | Yes               | Verified on live DOM |
+| Status select                           | `AddStudentPage` | `studentStatus`                                                     | Yes               | Verified on live DOM |
+| Department select                       | `AddStudentPage` | `studentDepartment`                                                 | Yes               | Verified on live DOM |
+| Initial select                          | `AddStudentPage` | `studentInitial`                                                    | No                | Verified on live DOM |
+| First Name input                        | `AddStudentPage` | `studentFirstName`                                                  | Yes               | Verified on live DOM |
+| Middle Name input                       | `AddStudentPage` | `studentMiddleName`                                                 | No                | Verified on live DOM |
+| Last Name input                         | `AddStudentPage` | `studentLastName`                                                   | No                | Verified on live DOM |
+| Birth Date / Month / Year               | `AddStudentPage` | `birthDate`, `birthMonth`, `birthYear`                              | No                | Verified on live DOM |
+| Degree Enrolled select                  | `AddStudentPage` | `degreeEnrolled`                                                    | No                | Verified on live DOM |
+| Entry Year / Term selects               | `AddStudentPage` | `entryYear`, `entryTerm`                                            | No                | Verified on live DOM |
+| Personal Email input                    | `AddStudentPage` | `personalEmail`                                                     | No                | Verified on live DOM |
+| Mobile Number input                     | `AddStudentPage` | `mobileNumber`                                                      | Yes               | Verified on live DOM |
+| Current Status select                   | `AddStudentPage` | `currentStatus`                                                     | No                | Verified on live DOM |
+| Marital Status / Blood Group            | `AddStudentPage` | `maritalStatus`, `bloodGroup`                                       | No                | Verified on live DOM |
+| Sex radio (`M` / `F`)                   | `AddStudentPage` | `sexMale`, `sexFemale`                                              | Yes               | Verified on live DOM |
+| Citizenship / Phone / PostCode / City   | `AddStudentPage` | `citizenship`, `studentPhone`, `studentPostCode`, `studentCity`     | No                | Verified on live DOM |
+| Mailing Address textarea                | `AddStudentPage` | `studentMailingAddress`                                             | Yes               | Verified on live DOM |
+| Father's Name input                     | `AddStudentPage` | `fatherName`                                                        | Yes               | Verified on live DOM |
+| Guardian/Parent Name input              | `AddStudentPage` | `parentName`                                                        | No                | Verified on live DOM |
+| Mother's Name input                     | `AddStudentPage` | `motherName`                                                        | Yes               | Verified on live DOM |
 | Parent Email / Phone / Mobile / Address | `AddStudentPage` | `parentEmail`, `parentPhone`, `parentMobileNumber`, `parentAddress` | `parentPhone` Yes | Verified on live DOM |
-| Back button | `AddStudentPage` | `backButtonStudent` | No | Verified on live DOM |
-| Submit button | `AddStudentPage` | `SubmitButtonStudent` | No | Verified on live DOM |
+| Back button                             | `AddStudentPage` | `backButtonStudent`                                                 | No                | Verified on live DOM |
+| Submit button                           | `AddStudentPage` | `SubmitButtonStudent`                                               | No                | Verified on live DOM |
 
 ## Missing / Duplicate Test-IDs Flagged for Frontend Addition
 

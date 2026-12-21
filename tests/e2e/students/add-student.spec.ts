@@ -45,8 +45,7 @@ test.describe('Add New Student', () => {
       const [submitResponse] = await Promise.all([
         page.waitForResponse(
           (res) =>
-            res.url().includes('/students/insertionupdate/0') &&
-            res.request().method() === 'POST',
+            res.url().includes('/students/insertionupdate/0') && res.request().method() === 'POST',
           { timeout: 60_000 },
         ),
         addStudentPage.submit(),

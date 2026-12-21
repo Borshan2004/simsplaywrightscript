@@ -15,40 +15,40 @@
 
 ## Audited Test-ID Table (`getByTestId` with `TEST_ID_ATTRIBUTE=id`)
 
-| Element | POM / Component | `id` Attribute Value | Status |
-| --- | --- | --- | --- |
-| Student ID input | `StudentsPage` | `studentNumber` | Verified on live DOM |
-| Detailed Search button | `StudentsPage` | `openExtra` | Verified on live DOM |
-| Close Detailed Search button | `StudentsPage` | `closeExtra` | Verified on live DOM |
-| Current Status select | `StudentsPage` | `currentStatus` | Verified on live DOM |
-| Department select | `StudentsPage` | `studentDepartment` | Verified on live DOM |
-| Entry Term select | `StudentsPage` | `entryTerm` | Verified on live DOM |
-| Enrolled Degree select | `StudentsPage` | `degreeEnrolled` | Verified on live DOM |
-| Student Name input | `StudentsPage` | `studentName` | Verified on live DOM |
-| Total Credit Passed input | `StudentsPage` | `totalCreditPassed` | Verified on live DOM |
-| Current CGPA Min input | `StudentsPage` | `currentCGPA` | Verified on live DOM |
-| Current CGPA Max input | `StudentsPage` | `currentCGPAMax` | Verified on live DOM |
-| Max CGPA input | `StudentsPage` | `maxCGPA` | Verified on live DOM |
-| Sort By select | `StudentsPage` | `orderBy` | Verified on live DOM |
-| Sort Order select | `StudentsPage` | `sortOrder` | Verified on live DOM |
-| Add Sort criterion button (`+`) | `StudentsPage` | `addSort` | Verified on live DOM |
-| Search submit button | `StudentsPage` | `outerSearchButton` | Verified on live DOM |
-| Results grid outer container | `StudentsPage` | `flexiGridOuterDiv` | Verified on live DOM |
-| Results grid table | `TableComponent` | `flexGrid` | Verified on live DOM |
+| Element                         | POM / Component  | `id` Attribute Value | Status               |
+| ------------------------------- | ---------------- | -------------------- | -------------------- |
+| Student ID input                | `StudentsPage`   | `studentNumber`      | Verified on live DOM |
+| Detailed Search button          | `StudentsPage`   | `openExtra`          | Verified on live DOM |
+| Close Detailed Search button    | `StudentsPage`   | `closeExtra`         | Verified on live DOM |
+| Current Status select           | `StudentsPage`   | `currentStatus`      | Verified on live DOM |
+| Department select               | `StudentsPage`   | `studentDepartment`  | Verified on live DOM |
+| Entry Term select               | `StudentsPage`   | `entryTerm`          | Verified on live DOM |
+| Enrolled Degree select          | `StudentsPage`   | `degreeEnrolled`     | Verified on live DOM |
+| Student Name input              | `StudentsPage`   | `studentName`        | Verified on live DOM |
+| Total Credit Passed input       | `StudentsPage`   | `totalCreditPassed`  | Verified on live DOM |
+| Current CGPA Min input          | `StudentsPage`   | `currentCGPA`        | Verified on live DOM |
+| Current CGPA Max input          | `StudentsPage`   | `currentCGPAMax`     | Verified on live DOM |
+| Max CGPA input                  | `StudentsPage`   | `maxCGPA`            | Verified on live DOM |
+| Sort By select                  | `StudentsPage`   | `orderBy`            | Verified on live DOM |
+| Sort Order select               | `StudentsPage`   | `sortOrder`          | Verified on live DOM |
+| Add Sort criterion button (`+`) | `StudentsPage`   | `addSort`            | Verified on live DOM |
+| Search submit button            | `StudentsPage`   | `outerSearchButton`  | Verified on live DOM |
+| Results grid outer container    | `StudentsPage`   | `flexiGridOuterDiv`  | Verified on live DOM |
+| Results grid table              | `TableComponent` | `flexGrid`           | Verified on live DOM |
 
 ## Row Actions Column Audit (`#flexGrid tbody tr td:last-child`)
 
-| # | Action | Live DOM Markup / Target | Expected Route | Live Status |
-| --- | --- | --- | --- | --- |
-| 1 | View Basic Information | `<a title="View Basic Information" href=".../students/basicview/<id>">` | `/students/basicview/<id>` | HTTP 200 (`Student Basic Info \| SIMS`) |
-| 2 | View Detail Information | `<a title="View Detail Information" href=".../students/detailview/<id>">` | `/students/detailview/<id>` | HTTP 200 (`Student's Detail Information \| SIMS`) |
-| 3 | Edit Basic | `<a title="Edit Basic" href=".../students/insertionupdate_edit_basic/<id>/<id>">` | `/students/insertionupdate_edit_basic/<id>/<id>` | HTTP 200 (`Student Information Basic \| SIMS`) |
-| 4 | Edit Contact | `<a title="Edit Contact" href=".../students/insertionupdate_edit_contact/<id>/<id>">` | `/students/insertionupdate_edit_contact/<id>/<id>` | HTTP 200 (`North South University \| SIMS`) |
-| 5 | Edit Waiver | `<a title="Edit Waiver" href=".../students/insertionupdate_edit_waiver/<id>/<id>">` | `/students/insertionupdate_edit_waiver/<id>/<id>` | HTTP 200 (`Add edit waiver \| SIMS`) |
-| 6 | Edit Status | `<a title="Edit Status" href=".../students/insertionupdate_edit_status/<id>/<id>">` | `/students/insertionupdate_edit_status/<id>/<id>` | HTTP 200 (`North South University \| SIMS`) |
-| 7 | Delete (App Bug) | `<span style="\16525&quot;)'"><img src=".../deletesmall.png"></span>` | N/A | **Broken HTML**: missing `<a>` / `onclick` due to malformed `style` attribute |
-| 8 | Hold | `<a title="Hold" href=".../students/onHold/<id>">` | `/students/onHold/<id>` | HTTP 200 (`NSU Online`) |
-| 9 | Edit Course Credit Limit | `<a title="Edit Course Credit Limit" href=".../students/editCourseLimit/<id>/<id>">` | `/students/editCourseLimit/<id>/<id>` | HTTP 200 (`Edit Course/Credit Limit \| SIMS`) |
+| #   | Action                   | Live DOM Markup / Target                                                              | Expected Route                                     | Live Status                                                                   |
+| --- | ------------------------ | ------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 1   | View Basic Information   | `<a title="View Basic Information" href=".../students/basicview/<id>">`               | `/students/basicview/<id>`                         | HTTP 200 (`Student Basic Info \| SIMS`)                                       |
+| 2   | View Detail Information  | `<a title="View Detail Information" href=".../students/detailview/<id>">`             | `/students/detailview/<id>`                        | HTTP 200 (`Student's Detail Information \| SIMS`)                             |
+| 3   | Edit Basic               | `<a title="Edit Basic" href=".../students/insertionupdate_edit_basic/<id>/<id>">`     | `/students/insertionupdate_edit_basic/<id>/<id>`   | HTTP 200 (`Student Information Basic \| SIMS`)                                |
+| 4   | Edit Contact             | `<a title="Edit Contact" href=".../students/insertionupdate_edit_contact/<id>/<id>">` | `/students/insertionupdate_edit_contact/<id>/<id>` | HTTP 200 (`North South University \| SIMS`)                                   |
+| 5   | Edit Waiver              | `<a title="Edit Waiver" href=".../students/insertionupdate_edit_waiver/<id>/<id>">`   | `/students/insertionupdate_edit_waiver/<id>/<id>`  | HTTP 200 (`Add edit waiver \| SIMS`)                                          |
+| 6   | Edit Status              | `<a title="Edit Status" href=".../students/insertionupdate_edit_status/<id>/<id>">`   | `/students/insertionupdate_edit_status/<id>/<id>`  | HTTP 200 (`North South University \| SIMS`)                                   |
+| 7   | Delete (App Bug)         | `<span style="\16525&quot;)'"><img src=".../deletesmall.png"></span>`                 | N/A                                                | **Broken HTML**: missing `<a>` / `onclick` due to malformed `style` attribute |
+| 8   | Hold                     | `<a title="Hold" href=".../students/onHold/<id>">`                                    | `/students/onHold/<id>`                            | HTTP 200 (`NSU Online`)                                                       |
+| 9   | Edit Course Credit Limit | `<a title="Edit Course Credit Limit" href=".../students/editCourseLimit/<id>/<id>">`  | `/students/editCourseLimit/<id>/<id>`              | HTTP 200 (`Edit Course/Credit Limit \| SIMS`)                                 |
 
 ## Missing / Duplicate Test-IDs Flagged for Frontend Addition
 

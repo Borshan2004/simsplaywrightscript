@@ -4,10 +4,7 @@ import { z } from 'zod';
 dotenv.config({ quiet: true });
 
 const envSchema = z.object({
-  BASE_URL: z
-    .string()
-    .url()
-    .default('http://10.102.11.101:8080/simsnew/common/login'),
+  BASE_URL: z.string().url().default('http://10.102.11.101:8080/simsnew/common/login'),
   TEST_ID_ATTRIBUTE: z.enum(['data-testid', 'id']).default('id'),
   USER_EMAIL: z.string().min(1, 'USER_EMAIL is required in .env'),
   USER_PASSWORD: z.string().min(1, 'USER_PASSWORD is required in .env'),

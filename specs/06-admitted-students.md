@@ -14,10 +14,10 @@
 
 ## Audited Test-ID Table (`getByTestId` with `TEST_ID_ATTRIBUTE=id`)
 
-| Element | POM / Component | `id` Attribute Value | Notes | Status |
-| --- | --- | --- | --- | --- |
-| Semester / Offer select | `AdmittedStudentsPage` | `offerid` | 107 options (`0` = `Select one`, `271` = `Spring 2027`, ...) | Verified on live DOM |
-| Program select | `AdmittedStudentsPage` | `prog` | 53 options (`""` = `--`, plus 52 degree programs) | Verified on live DOM |
+| Element                 | POM / Component        | `id` Attribute Value | Notes                                                        | Status               |
+| ----------------------- | ---------------------- | -------------------- | ------------------------------------------------------------ | -------------------- |
+| Semester / Offer select | `AdmittedStudentsPage` | `offerid`            | 107 options (`0` = `Select one`, `271` = `Spring 2027`, ...) | Verified on live DOM |
+| Program select          | `AdmittedStudentsPage` | `prog`               | 53 options (`""` = `--`, plus 52 degree programs)            | Verified on live DOM |
 
 ## Missing Test-IDs Flagged for Frontend Addition
 
